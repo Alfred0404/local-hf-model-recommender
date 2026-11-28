@@ -98,5 +98,40 @@ def main() -> None:
     print("\n".join(lines))
 
 
+CHUNKING = [(800, 100), (1500, 200), (2500, 300)]  # (chars, overlap), overlap kept around 13%
+
+
+def chunk_sizes() -> None:
+    """Same queries, default embedder, several chunk sizes: uv run python -m hfrec.bench_embeddings --chunks"""
+    queries = load_queries()
+    name = rag.DEFAULT_EMBEDDER
+    lines = [
+        "# Chunk size benchmark (RAG retrieval)",
+        "",
+        (f"Embedder {name}, same {len(queries)} queries as embeddings_benchmark.md. The encoder reads at most "
+         "512 tokens (~2000 chars), so longer chunks are truncated when embedded (BM25 still sees all the text)."),
+        "",
+        "| Chunk chars | Overlap | Chunks | Mode | Recall@5 | MRR@10 | Index time |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for size, overlap in CHUNKING:
+        rag.MAX_CHARS, rag.OVERLAP = size, overlap
+        for cached in (rag.chunks, rag.bm25, rag.embeddings):
+            cached.cache_clear()
+        t0 = time.perf_counter()
+        rag.embeddings(name)
+        index_s = time.perf_counter() - t0
+        bm25 = [rag.bm25_ranking(q["query"]) for q in queries]
+        dense = [rag.dense_ranking(q["query"], name) for q in queries]
+        hybrid = [rag.rrf(d, b) for d, b in zip(dense, bm25)]
+        for mode, orders in (("BM25", bm25), ("dense", dense), ("hybrid", hybrid)):
+            r5, mrr = scores([first_hit(o, q["gold"]) for o, q in zip(orders, queries)])
+            lines.append(f"| {size} | {overlap} | {len(rag.chunks())} | {mode} | {r5:.3f} | {mrr:.3f} | {index_s:.0f} s |")
+        print(f"{size} chars: indexed in {index_s:.0f}s")
+    (REPORT.parent / "chunking_benchmark.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    chunk_sizes() if "--chunks" in sys.argv else main()

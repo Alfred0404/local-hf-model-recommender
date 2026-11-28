@@ -13,4 +13,4 @@ CONTEXT.md
 .claude/
 outputs/
 data/index/*
-!data/index/BAAI__bge-small-en-v1.5-*.npy
+!data/index/BAAI__bge-small-en-v1.5-c335878c55.npy
