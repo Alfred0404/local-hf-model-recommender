@@ -1,4 +1,8 @@
-"""Build the frozen, dated snapshot of Hub models (CONTEXT.md 5.1). Run once: uv run python -m hfrec.snapshot"""
+"""Build the frozen, dated snapshot of Hub models (CONTEXT.md 5.1) and the RAG reference docs.
+
+Run once: uv run python -m hfrec.snapshot          (models, data/snapshot)
+          uv run python -m hfrec.snapshot --docs   (docs only, data/docs)
+"""
 
 import argparse
 import json
@@ -6,6 +10,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from urllib.request import urlopen
 
 from dotenv import load_dotenv
 from huggingface_hub import HfApi, ModelCard
@@ -19,7 +24,21 @@ TASKS = [
     "automatic-speech-recognition", "text-to-speech", "text-to-image", "image-classification",
     "token-classification",
 ]
-WEIGHT_EXTS = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".onnx")  # by preference; one format only, repos duplicate weights
+DOCS_OUT = OUT.parent / "docs"
+# RAG reference docs: saved file -> (GitHub repo, path on main)
+DOCS = {
+    "quantization_overview.md": ("huggingface/transformers", "docs/source/en/quantization/overview.md"),
+    "quantization_concepts.md": ("huggingface/transformers", "docs/source/en/quantization/concept_guide.md"),
+    "quantization_selecting.md": ("huggingface/transformers", "docs/source/en/quantization/selecting.md"),
+    "quantization_bitsandbytes.md": ("huggingface/transformers", "docs/source/en/quantization/bitsandbytes.md"),
+    "gguf_transformers.md": ("huggingface/transformers", "docs/source/en/quantization/gguf.md"),
+    "gguf_hub.md": ("huggingface/hub-docs", "docs/hub/gguf.md"),
+    "licenses_hub.md": ("huggingface/hub-docs", "docs/hub/repositories-licenses.md"),
+    "llm_memory_optimization.md": ("huggingface/transformers", "docs/source/en/llm_tutorial_optimization.md"),
+    "diffusers_memory.md": ("huggingface/diffusers", "docs/source/en/optimization/memory.md"),
+    "mteb.md": ("embeddings-benchmark/mteb", "README.md"),
+}
+WEIGHT_EXTS =(".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".onnx")  # by preference; one format only, repos duplicate weights
 GGUF_BITS = re.compile(r"(?:^|[-_.])(?:I?Q(\d)|BF?(16)|F(16|32))", re.IGNORECASE)
 
 api = HfApi()
@@ -129,10 +148,26 @@ def fetch(m) -> tuple[dict | None, str | None]:
         return row, f"{m.id}: card: {e}"
 
 
+def fetch_docs() -> None:
+    """Save the DOCS pages as Markdown, each starting with its source URL so the RAG can cite it."""
+    DOCS_OUT.mkdir(parents=True, exist_ok=True)
+    for name, (repo, path) in DOCS.items():
+        url = f"https://raw.githubusercontent.com/{repo}/main/{path}"
+        with urlopen(url, timeout=30) as resp:
+            text = resp.read().decode("utf-8")
+        page = f"https://github.com/{repo}/blob/main/{path}"
+        (DOCS_OUT / name).write_text(f"Source : {page} (récupéré le {date.today()})\n\n{text}", encoding="utf-8")
+        print(f"{name}: {len(text) // 1000} k caractères")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--per-task", type=int, default=50)
+    parser.add_argument("--docs", action="store_true", help="only fetch the RAG reference docs (data/docs)")
     args = parser.parse_args()
+    if args.docs:
+        fetch_docs()
+        return
 
     (OUT / "cards").mkdir(parents=True, exist_ok=True)
     listed = []
