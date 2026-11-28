@@ -7,7 +7,7 @@ dependencies = [
     "huggingface-hub>=2.4.0",
     "mcp[cli]>=2.3.0",
     "numpy>=2.5.4",
-    "ollama>=0.6.3",
+    "openai>=3.60.0",
     "pandas>=3.1.1",
     "pydantic>=2.14.3",
     "python-dotenv>=1.2.4",
@@ -23,6 +23,13 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "hfrec"
 
 [tool.uv.sources]
 torch = [

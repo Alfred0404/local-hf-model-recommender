@@ -4,23 +4,28 @@
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.11-red.svg)
-![Ollama](https://img.shields.io/badge/Ollama-local-black.svg)
+![OpenAI](https://img.shields.io/badge/OpenAI-API-black.svg)
 ![Gradio](https://img.shields.io/badge/Gradio-6.31-orange.svg)
+![MCP](https://img.shields.io/badge/MCP-server-purple.svg)
 ![uv](https://img.shields.io/badge/uv-package%20manager-blueviolet.svg)
 
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
 [Sujet du projet (PDF)](Projet_IA_Generative_2026_1.pdf)
 
+*Ethan Petain et Alfred de Vulpian · Mineur IA générative, ECE · Dr. Issam Falih*
+
 </div>
 
-Cet assistant recommande des **modèles ouverts Hugging Face** en fonction de la tâche visée et de la configuration matérielle de l'utilisateur : RAM, GPU/VRAM, langue, licence et latence. Le projet suit le parcours Texte du mineur IA générative. Il est construit en quatre niveaux, chacun comparé aux précédents sur un même protocole de test :
+Cet assistant recommande des **modèles ouverts Hugging Face** en fonction de la tâche visée et de la configuration matérielle de l'utilisateur : RAM, GPU/VRAM, langue, licence et latence. Il lit la configuration matérielle de l'utilisateur et vérifie les contraintes (mémoire, licence, langue) avec des règles codées. Il ne télécharge un modèle qu'après confirmation explicite de l'utilisateur. Le projet suit le parcours Texte. Il est construit en quatre niveaux, chacun comparé aux précédents sur un même protocole de test :
 - **Niveau 0** : LLM seul
 - **Niveau 1** : RAG
 - **Niveau 2** : agent outillé
 - **Niveau 3** : extension par un serveur **MCP**
 
-Les outils retenus à ce stade sont **Ollama** pour exécuter le LLM en local et **Gradio** pour l'interface.
+L'interface propose un chat où l'on choisit le niveau, de 0 à 3, et une page qui compare les métriques des quatre niveaux.
+
+Les outils retenus à ce stade sont l'**API OpenAI** comme LLM, avec **Ollama** en option pour une exécution locale, et **Gradio** pour l'interface.
 
 ---
 
@@ -47,8 +52,8 @@ Les outils retenus à ce stade sont **Ollama** pour exécuter le LLM en local et
     # Windows
     .venv\Scripts\activate
     ```
-4. Installer [Ollama](https://ollama.com/download).
-5. Copier `.env.example` vers `.env` et renseigner les variables.
+4. Copier `.env.example` vers `.env` et renseigner `OPENAI_API_KEY` *(le modèle `gpt-6-luna` est configuré par défaut)*.
+5. *(Optionnel)* Pour un LLM local, installer [Ollama](https://ollama.com/download) et passer `LLM_PROVIDER=ollama`.
 6. *(Alternative sans uv)* Installer les dépendances avec pip :
     ```bash
     pip install -r requirements.txt
@@ -59,6 +64,7 @@ Les outils retenus à ce stade sont **Ollama** pour exécuter le LLM en local et
 ## Sources
 - [Hugging Face Hub API](https://huggingface.co/docs/huggingface_hub/index)
 - [MTEB Leaderboard](https://huggingface.co/spaces/mteb/leaderboard)
+- [OpenAI API](https://platform.openai.com/docs)
 - [Ollama](https://ollama.com/)
 - [Gradio](https://www.gradio.app/docs)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
