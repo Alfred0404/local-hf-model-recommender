@@ -63,7 +63,7 @@ class Trace:
 @dataclass
 class Answer:
     kind: str                           # one of KINDS
-    text: str                           # French, with [n] citations
+    text: str                           # English, with [n] citations
     trace: Trace
     sources: list[Source] = field(default_factory=list)
     recommended: list[str] = field(default_factory=list)  # model ids, checked by eval.py

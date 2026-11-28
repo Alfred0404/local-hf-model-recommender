@@ -156,8 +156,8 @@ def fetch_docs() -> None:
         with urlopen(url, timeout=30) as resp:
             text = resp.read().decode("utf-8")
         page = f"https://github.com/{repo}/blob/main/{path}"
-        (DOCS_OUT / name).write_text(f"Source : {page} (récupéré le {date.today()})\n\n{text}", encoding="utf-8")
-        print(f"{name}: {len(text) // 1000} k caractères")
+        (DOCS_OUT / name).write_text(f"Source: {page} (fetched {date.today()})\n\n{text}", encoding="utf-8")
+        print(f"{name}: {len(text) // 1000}k characters")
 
 
 def main() -> None:

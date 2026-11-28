@@ -72,34 +72,34 @@ def best_variant(model: dict, hw: Hardware, comfort: bool = False) -> str | None
 
 
 def check(model: dict, c: Constraints) -> dict:
-    """{"ok": bool, "reasons": [French reasons for each failed rule], "variant": best runnable variant or None}."""
+    """{"ok": bool, "reasons": [one reason per failed rule], "variant": best runnable variant or None}."""
     reasons = []
     if c.task and model.get("task") != c.task:
-        reasons.append(f"tâche {model.get('task')} au lieu de {c.task}")
+        reasons.append(f"task is {model.get('task')}, not {c.task}")
 
     variant = None
     if c.hardware:
         variant = best_variant(model, c.hardware, c.comfort)
         if variant is None:
             est = estimate_memory(model)
-            need = f"{min(est.values())} Go au minimum" if est else "taille inconnue"
-            margin = "confortablement " if c.comfort else ""
-            reasons.append(f"ne tient pas {margin}dans {available_gb(c.hardware):.1f} Go disponibles ({need})")
+            need = f"needs at least {min(est.values())} GB" if est else "size unknown"
+            margin = "comfortably " if c.comfort else ""
+            reasons.append(f"does not fit {margin}in {available_gb(c.hardware):.1f} GB available ({need})")
 
     if c.licenses is not None and not {model.get("license"), model.get("license_name")} & set(c.licenses):
-        reasons.append(f"licence {model.get('license_name') or model.get('license')} non autorisée")
+        reasons.append(f"license {model.get('license_name') or model.get('license')} not allowed")
 
     if c.language:
         langs = model.get("languages") or []
         if c.language not in langs and "multilingual" not in langs:
-            reasons.append(f"langue {c.language} non déclarée" + (f" ({', '.join(langs)})" if langs else ""))
+            reasons.append(f"language {c.language} not declared" + (f" ({', '.join(langs)})" if langs else ""))
 
     if c.max_params_b is not None:
         params = model.get("params")
         if params is None:
-            reasons.append("nombre de paramètres inconnu")
+            reasons.append("parameter count unknown")
         elif params / 1e9 > c.max_params_b:
-            reasons.append(f"{params / 1e9:.1f} B paramètres, plus que {c.max_params_b} B")
+            reasons.append(f"{params / 1e9:.1f} B parameters, more than {c.max_params_b} B")
 
     return {"ok": not reasons, "reasons": reasons, "variant": variant}
 

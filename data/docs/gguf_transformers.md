@@ -1,4 +1,4 @@
-Source : https://github.com/huggingface/transformers/blob/main/docs/source/en/quantization/gguf.md (récupéré le 2026-11-28)
+Source: https://github.com/huggingface/transformers/blob/main/docs/source/en/quantization/gguf.md (fetched 2026-11-28)
 
 <!--Copyright 2026 The HuggingFace Team. All rights reserved.
 

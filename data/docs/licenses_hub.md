@@ -1,4 +1,4 @@
-Source : https://github.com/huggingface/hub-docs/blob/main/docs/hub/repositories-licenses.md (récupéré le 2026-11-28)
+Source: https://github.com/huggingface/hub-docs/blob/main/docs/hub/repositories-licenses.md (fetched 2026-11-28)
 
 # Licenses
 
