@@ -7,18 +7,13 @@ from pathlib import Path
 
 import pytest
 
+from hfrec.evaluation import case_constraints, load_cases
 from hfrec.rules import acceptable_models, load_snapshot
-from hfrec.schemas import Constraints, Hardware
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = [json.loads(line) for line in (ROOT / "tests.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+CASES = load_cases()
 MINIMA = {"doc": 20, "absent": 5, "multistep": 10, "ambiguous": 5}  # from the subject
 KINDS = {"doc": {"answer"}, "multistep": {"answer"}, "absent": {"abstain"}, "ambiguous": {"clarify", "refuse"}}
-
-
-def case_constraints(case: dict) -> Constraints:
-    """How eval.py must turn a case into Constraints: the question's constraints plus the hardware panel."""
-    return Constraints(**case["constraints"], hardware=Hardware(**case["hardware"]))
 
 
 def source_text(source_id: str) -> str:

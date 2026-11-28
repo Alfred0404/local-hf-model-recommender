@@ -3,9 +3,9 @@
 import json
 import time
 
-from hfrec import llm
+from hfrec import llm, rag
 from hfrec.config import MODEL, PROVIDER
-from hfrec.schemas import Answer, Constraints, Trace
+from hfrec.schemas import Answer, Constraints, Source, Trace
 
 SYSTEM = """You are an assistant that recommends open models from the Hugging Face Hub.
 You help the user pick a model for a task (text generation, embeddings, translation, speech recognition,
@@ -71,7 +71,33 @@ def level0(question: str, c: Constraints | None, trace: Trace) -> Answer:
     return Answer(trace=trace, **parse(r.text))
 
 
-LEVELS = {0: level0}
+RAG_RULES = """
+
+You are given numbered passages retrieved from Hugging Face model cards and Hub documentation.
+- Answer ONLY from these passages, and cite the passage number after each claim, like [2].
+- If the passages do not contain the answer, kind = "abstain": say what is missing, do not guess.
+- Only recommend models that appear in the passages, with their exact repo id."""
+TOP_K = 5        # passages given to the LLM
+RETRIEVED = 10   # ranked sources kept for Recall@5 / MRR
+
+
+def level1(question: str, c: Constraints | None, trace: Trace) -> Answer:
+    t0 = time.perf_counter()
+    hits = rag.search(question, k=RETRIEVED)
+    trace.add({"type": "retrieval", "query": question, "results": [h.source for h in hits],
+               "duration_s": time.perf_counter() - t0})
+    passages = "\n\n".join(f"[{i}] {h.title}\n{h.text}" for i, h in enumerate(hits[:TOP_K], 1))
+    context = describe(c)
+    user = f"Passages:\n{passages}\n\n{context}\n\nQuestion: {question}"
+    r = llm.chat([{"role": "system", "content": SYSTEM + RAG_RULES}, {"role": "user", "content": user}],
+                 text=ANSWER_FORMAT)
+    trace.add({"type": "llm", "tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "duration_s": r.duration_s})
+    trace.stopped_reason = "final_answer"
+    sources = [Source(id=h.source, title=h.title, snippet=h.text[:300]) for h in hits[:TOP_K]]
+    return Answer(trace=trace, sources=sources, retrieved=[h.source for h in hits], **parse(r.text))
+
+
+LEVELS = {0: level0, 1: level1}
 
 
 def answer(question: str, level: int, constraints: Constraints | None = None) -> Answer:
