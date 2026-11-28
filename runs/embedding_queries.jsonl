@@ -1,0 +1,88 @@
+{"query": "Can shalev396/calorie-lens estimate the ingredients, their weights, and the nutrition facts from a meal photo?", "gold": ["model:shalev396/calorie-lens"], "origin": "synthetic"}
+{"query": "How do I run pfnet/plamo-3-translate-2b-GGUF with llama.cpp, and which quantized file should I choose?", "gold": ["model:pfnet/plamo-3-translate-2b-GGUF"], "origin": "synthetic"}
+{"query": "What image understanding and editing tasks can Qwen/Qwen-Image handle?", "gold": ["model:Qwen/Qwen-Image"], "origin": "synthetic"}
+{"query": "Can oliverguhr/fullstop-punctuation-multilang-large add punctuation to transcripts in multiple languages, and which punctuation marks does it restore?", "gold": ["model:oliverguhr/fullstop-punctuation-multilang-large"], "origin": "synthetic"}
+{"query": "Which quantized file sizes are available for IndexTeam/Index-Translate-2B-GGUF, and which one offers a good balance of size and quality?", "gold": ["model:IndexTeam/Index-Translate-2B-GGUF"], "origin": "synthetic"}
+{"query": "How do I enable thinking mode for Qwen/Qwen3-32B, and what generation settings are recommended?", "gold": ["model:Qwen/Qwen3-32B"], "origin": "synthetic"}
+{"query": "How can I send audio to Qwen/Qwen3-ASR-1.7B using a multimodal chat completion request?", "gold": ["model:Qwen/Qwen3-ASR-1.7B"], "origin": "synthetic"}
+{"query": "How do I parse Qwen3-ASR output, use streaming transcription, or get word-level timestamps with its forced aligner?", "gold": ["model:handy-computer/Qwen3-ASR-1.7B-gguf"], "origin": "synthetic"}
+{"query": "Can Helsinki-NLP/opus-mt-fr-es translate text from French into Spanish?", "gold": ["model:Helsinki-NLP/opus-mt-fr-es"], "origin": "synthetic"}
+{"query": "Which biomedical entity categories can OpenMed/OpenMed-NER-OncologyDetect-MultiMed-568M recognize?", "gold": ["model:OpenMed/OpenMed-NER-OncologyDetect-MultiMed-568M"], "origin": "synthetic"}
+{"query": "How can I run the MiniMax-H3-Image editing workflow locally with SGLang using a reference image and an enhanced prompt?", "gold": ["model:unsloth/MiniMax-H3-Image-GGUF"], "origin": "synthetic"}
+{"query": "Where can I find benchmark accuracy and runtime comparisons for timm/convnext_tiny.in12k_ft_in1k?", "gold": ["model:timm/convnext_tiny.in12k_ft_in1k"], "origin": "synthetic"}
+{"query": "How do I load protectai/deberta-v3-base-prompt-injection-v2 with ONNX Runtime to classify text?", "gold": ["model:protectai/deberta-v3-base-prompt-injection-v2"], "origin": "synthetic"}
+{"query": "How can I fine-tune openai/whisper-large-v3-turbo for a particular language or domain, and how much labeled data might I need?", "gold": ["model:openai/whisper-large-v3-turbo"], "origin": "synthetic"}
+{"query": "What tasks, languages, and parameter count are associated with google-t5/t5-large?", "gold": ["model:google-t5/t5-large"], "origin": "synthetic"}
+{"query": "What evaluation scores are reported for handy-computer/Qwen3-ASR-0.6B-gguf in offline and streaming modes?", "gold": ["model:handy-computer/Qwen3-ASR-0.6B-gguf"], "origin": "synthetic"}
+{"query": "Which languages does kredor/punctuate-all support, and how well does it perform on punctuation prediction?", "gold": ["model:kredor/punctuate-all"], "origin": "synthetic"}
+{"query": "What kind of biomedical information can OpenMed/OpenMed-NER-ChemicalDetect-ModernMed-149M extract?", "gold": ["model:OpenMed/OpenMed-NER-ChemicalDetect-ModernMed-149M"], "origin": "synthetic"}
+{"query": "Which embedding and reranking combination does the RAG performance discussion for jinaai/jina-embeddings-v2-small-en recommend for strong hit rate and MRR?", "gold": ["model:jinaai/jina-embeddings-v2-small-en"], "origin": "synthetic"}
+{"query": "Can Parakeet-unified-en-0.6b handle both offline and streaming English transcription, and what streaming latency can it reach?", "gold": ["model:handy-computer/parakeet-unified-en-0.6b-gguf"], "origin": "synthetic"}
+{"query": "What are the recommended mode combinations for deep analysis with DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF?", "gold": ["model:DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF"], "origin": "synthetic"}
+{"query": "Which modes should I combine in DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF for business strategy and scenario analysis?", "gold": ["model:DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF"], "origin": "synthetic"}
+{"query": "How was CompVis/stable-diffusion-v1-4 trained, including its dataset, hardware, and batch size?", "gold": ["model:CompVis/stable-diffusion-v1-4"], "origin": "synthetic"}
+{"query": "How does Qwen3-TTS-GGUF perform on the streaming time-to-first-audio benchmark?", "gold": ["model:Serveurperso/Qwen3-TTS-GGUF"], "origin": "synthetic"}
+{"query": "What accuracy and performance figures are listed for ResNet models comparable to timm/resnet18.a1_in1k?", "gold": ["model:timm/resnet18.a1_in1k"], "origin": "synthetic"}
+{"query": "What safety precautions should I consider when deploying EmbeddingGemma 2?", "gold": ["model:onnx-community/embeddinggemma-2-ONNX"], "origin": "synthetic"}
+{"query": "How does handy-computer/parakeet-tdt-0.6b-v3-gguf\u2019s word error rate change as background noise increases?", "gold": ["model:handy-computer/parakeet-tdt-0.6b-v3-gguf"], "origin": "synthetic"}
+{"query": "What are the architecture, training method, and supported input modalities of farbodtavakkoli/OTel-2.0-LLM-31B-IT-QLoRA?", "gold": ["model:farbodtavakkoli/OTel-2.0-LLM-31B-IT-QLoRA"], "origin": "synthetic"}
+{"query": "How can I use cointegrated/rubert-tiny-sentiment-balanced to predict a Russian text\u2019s sentiment and get its score or probabilities?", "gold": ["model:cointegrated/rubert-tiny-sentiment-balanced"], "origin": "synthetic"}
+{"query": "What uses are intended for meta-llama/Llama-3.2-1B-Instruct, and what uses are out of scope?", "gold": ["model:meta-llama/Llama-3.2-1B-Instruct"], "origin": "synthetic"}
+{"query": "How can I generate an image with cagliostrolab/animagine-xl-4.0 using a prompt and a negative prompt?", "gold": ["model:cagliostrolab/animagine-xl-4.0"], "origin": "synthetic"}
+{"query": "What changed between the earlier Pythia v0 models and the retrained EleutherAI/pythia-160m model suite?", "gold": ["model:EleutherAI/pythia-160m"], "origin": "synthetic"}
+{"query": "What kinds of biomedical entities and applications is OpenMed/OpenMed-NER-PharmaDetect-SuperClinical-434M designed for?", "gold": ["model:OpenMed/OpenMed-NER-PharmaDetect-SuperClinical-434M"], "origin": "synthetic"}
+{"query": "Which image classification models are compared with timm/resnet18.a3_in1k in this table?", "gold": ["model:timm/resnet18.a3_in1k"], "origin": "synthetic"}
+{"query": "Which English accents does myshell-ai/MeloTTS-English support, and what other languages does MeloTTS offer?", "gold": ["model:myshell-ai/MeloTTS-English"], "origin": "synthetic"}
+{"query": "How can I convert BAAI/bge-reranker-v2-minicpm-layerwise scores to values between 0 and 1?", "gold": ["model:BAAI/bge-reranker-v2-minicpm-layerwise"], "origin": "synthetic"}
+{"query": "What audio format does pyannote/speaker-diarization-community-1 expect, and how does it handle stereo audio or other sample rates?", "gold": ["model:pyannote/speaker-diarization-community-1"], "origin": "synthetic"}
+{"query": "How do I build and run handy-computer/cohere-transcribe-03-2026-gguf on an audio file?", "gold": ["model:handy-computer/cohere-transcribe-03-2026-gguf"], "origin": "synthetic"}
+{"query": "How does meta-llama/Llama-3.2-1B-Instruct score on MMLU compared with its quantized and QLoRA variants?", "gold": ["model:meta-llama/Llama-3.2-1B-Instruct"], "origin": "synthetic"}
+{"query": "What benchmark scores does Helsinki-NLP/opus-mt-mul-en achieve for Portuguese-to-English translation?", "gold": ["model:Helsinki-NLP/opus-mt-mul-en"], "origin": "synthetic"}
+{"query": "What CAC payback periods are recommended for enterprise customers versus SMB customers in this meeting summary?", "gold": ["model:knkarthick/MEETING_SUMMARY"], "origin": "synthetic"}
+{"query": "How does autotrust/AutoTrust-Decider-Mini-9B compare with other open Jev models on the reported benchmarks?", "gold": ["model:autotrust/AutoTrust-Decider-Mini-9B"], "origin": "synthetic"}
+{"query": "Which Chatterbox single-language models are available for regional Spanish and Portuguese, and where can I try them?", "gold": ["model:ResembleAI/chatterbox"], "origin": "synthetic"}
+{"query": "How do the Drama-3 GGUF files differ in size and quantization settings for their experts, routers, and other components?", "gold": ["model:Jmica/Drama-3-GGUF"], "origin": "synthetic"}
+{"query": "What metric is used to rank models in the CLL comparison for OpenMed-NER-BloodCancerDetect-TinyMed-65M?", "gold": ["model:OpenMed/OpenMed-NER-BloodCancerDetect-TinyMed-65M"], "origin": "synthetic"}
+{"query": "How does BAAI/bge-reranker-large differ from an embedding model, and how should I use it to rerank search results?", "gold": ["model:BAAI/bge-reranker-large"], "origin": "synthetic"}
+{"query": "How can I use facebook/wav2vec2-large-960h-lv60-self to transcribe an audio file with Transformers?", "gold": ["model:facebook/wav2vec2-large-960h-lv60-self"], "origin": "synthetic"}
+{"query": "What tasks is openai/whisper-large-v3-turbo intended for, and what uses should I avoid?", "gold": ["model:openai/whisper-large-v3-turbo"], "origin": "synthetic"}
+{"query": "How can I run Xenova/distilbart-cnn-6-6 for summarization in a JavaScript project?", "gold": ["model:Xenova/distilbart-cnn-6-6"], "origin": "synthetic"}
+{"query": "What performance and compute figures are reported for timm/convnextv2_large.fcmae_ft_in22k_in1k_384 compared with smaller ConvNeXt models?", "gold": ["model:timm/convnextv2_large.fcmae_ft_in22k_in1k_384"], "origin": "synthetic"}
+{"query": "How does the realtime Voxtral Mini 4B model compare with Voxtral Mini Transcribe 2.0 on long-form English benchmarks?", "gold": ["model:mistralai/Voxtral-Mini-4B-Realtime-2602"], "origin": "synthetic"}
+{"query": "How does nlpai-lab/KURE-v1 compare with other models on the reported top-k 3 retrieval metrics?", "gold": ["model:nlpai-lab/KURE-v1"], "origin": "synthetic"}
+{"query": "What is the BioNLP 2013 CG dataset used for, and which cancer-related entities does it annotate?", "gold": ["model:OpenMed/OpenMed-NER-OncologyDetect-MultiMed-568M"], "origin": "synthetic"}
+{"query": "Which languages does handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf support, and how does its transcription accuracy vary by language?", "gold": ["model:handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf"], "origin": "synthetic"}
+{"query": "What anatomical entities can OpenMed-NER-AnatomyDetect-ElectraMed-109M identify?", "gold": ["model:OpenMed/OpenMed-NER-AnatomyDetect-ElectraMed-109M"], "origin": "synthetic"}
+{"query": "What are Qwen3-8B\u2019s parameter count, layer count, and maximum context length?", "gold": ["model:Qwen/Qwen3-8B"], "origin": "synthetic"}
+{"query": "Which quantization profiles for kindlingai/glm-5.3-exlr8-k2-k3-k4 have been tested successfully for serving, and under what tensor-parallel settings?", "gold": ["model:kindlingai/glm-5.3-exlr8-k2-k3-k4"], "origin": "synthetic"}
+{"query": "How can I use microsoft/swinv2-tiny-patch4-window16-256 to classify an image with Transformers?", "gold": ["model:microsoft/swinv2-tiny-patch4-window16-256"], "origin": "synthetic"}
+{"query": "How can I translate text with pfnet/plamo-3-translate-8b-GGUF using the Chat Completions API, including providing translation history?", "gold": ["model:pfnet/plamo-3-translate-8b-GGUF"], "origin": "synthetic"}
+{"query": "How can I upload an 8-bit-quantized BLOOM-560M model to the Hugging Face Hub?", "gold": ["doc:quantization_bitsandbytes.md"], "origin": "synthetic"}
+{"query": "How do weight-only and weight-and-activation quantization differ, and which is more useful for faster inference?", "gold": ["doc:quantization_concepts.md"], "origin": "synthetic"}
+{"query": "Where can I find tutorials and examples for bitsandbytes 8-bit and 4-bit quantization?", "gold": ["doc:quantization_bitsandbytes.md"], "origin": "synthetic"}
+{"query": "What is MTEB used for?", "gold": ["doc:mteb.md"], "origin": "synthetic"}
+{"query": "How can I reduce inference memory use for large diffusion models like Flux or Wan?", "gold": ["doc:diffusers_memory.md"], "origin": "synthetic"}
+{"query": "Why are GQA or MQA useful when serving an LLM with long inputs, and which well-known model uses GQA?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
+{"query": "Why can absolute positional embeddings hurt LLM performance on long inputs?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
+{"query": "How can I check whether a quantized model and its KV cache will fit on my hardware?", "gold": ["doc:quantization_selecting.md"], "origin": "synthetic"}
+{"query": "What is quantization-aware training, and why might it improve accuracy at very low bit widths?", "gold": ["doc:quantization_concepts.md"], "origin": "synthetic"}
+{"query": "Which license names and identifiers are listed in the Hugging Face license catalog?", "gold": ["doc:licenses_hub.md"], "origin": "synthetic"}
+{"query": "What are the differences between the GGUF Q4_0 and Q4_1 quantization formats?", "gold": ["doc:gguf_hub.md"], "origin": "synthetic"}
+{"query": "How can I enable CPU offloading for an 8-bit bigscience/bloom-1b7 model while keeping its other layers on the GPU?", "gold": ["doc:quantization_bitsandbytes.md"], "origin": "synthetic"}
+{"query": "Which license identifiers correspond to the licenses shown in this part of the Hugging Face catalog?", "gold": ["doc:licenses_hub.md"], "origin": "synthetic"}
+{"query": "How do quantization methods compare in memory use and accuracy for Llama 3.1 8B and 70B?", "gold": ["doc:quantization_selecting.md"], "origin": "synthetic"}
+{"query": "How can I reduce GPU memory use with VAE tiling when running Stable Diffusion XL?", "gold": ["doc:diffusers_memory.md"], "origin": "synthetic"}
+{"query": "Where can I inspect the metadata and tensor shapes or precisions of a GGUF file on the Hub?", "gold": ["doc:gguf_hub.md"], "origin": "synthetic"}
+{"query": "How does a key-value cache speed up multi-turn conversations with a language model?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
+{"query": "What are the approximate bits per weight and methods used by the IQ3 and IQ4 GGUF quantization types?", "gold": ["doc:gguf_hub.md"], "origin": "synthetic"}
+{"query": "What are the characteristics of GGUF TQ1_0, TQ2_0, MXFP4, and the legacy Q8 and Q5 formats?", "gold": ["doc:gguf_hub.md"], "origin": "synthetic"}
+{"query": "How do scale and zero point determine the mapping from floating-point values to integers in affine quantization?", "gold": ["doc:quantization_concepts.md"], "origin": "synthetic"}
+{"query": "How does layerwise casting reduce Diffusers memory use, and what compatibility or quality issues should I watch for?", "gold": ["doc:diffusers_memory.md"], "origin": "synthetic"}
+{"query": "How do I load the Qwen3.5-4B GGUF checkpoint, and will its weights stay quantized in memory?", "gold": ["doc:quantization_overview.md"], "origin": "synthetic"}
+{"query": "Why do causal language models cache earlier tokens\u2019 key-value vectors, and how do I enable and reuse that cache during generation?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
+{"query": "Why does self-attention use much more memory and computation as the input sequence gets longer?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
+{"query": "Can I use `enable_model_cpu_offload` when calling Stable Diffusion XL\u2019s `encode_prompt` method by itself?", "gold": ["doc:diffusers_memory.md"], "origin": "synthetic"}
+{"query": "How does model CPU offloading work in Diffusers, and how does its speed and memory use compare with CPU offloading?", "gold": ["doc:diffusers_memory.md"], "origin": "synthetic"}
+{"query": "What license identifier should I use for GNU Affero General Public License v3.0 on Hugging Face?", "gold": ["doc:licenses_hub.md"], "origin": "synthetic"}
+{"query": "How do RoPE and ALiBi encode relative token positions, and which models use them?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
+{"query": "Why do language models need positional encodings to understand the order of tokens?", "gold": ["doc:llm_memory_optimization.md"], "origin": "synthetic"}
