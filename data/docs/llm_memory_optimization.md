@@ -1,4 +1,4 @@
-Source : https://github.com/huggingface/transformers/blob/main/docs/source/en/llm_tutorial_optimization.md (récupéré le 2026-11-28)
+Source: https://github.com/huggingface/transformers/blob/main/docs/source/en/llm_tutorial_optimization.md (fetched 2026-11-28)
 
 <!--Copyright 2023 The HuggingFace Team. All rights reserved.
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with

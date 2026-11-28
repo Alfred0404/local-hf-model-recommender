@@ -1,4 +1,4 @@
-Source : https://github.com/embeddings-benchmark/mteb/blob/main/README.md (récupéré le 2026-11-28)
+Source: https://github.com/embeddings-benchmark/mteb/blob/main/README.md (fetched 2026-11-28)
 
 <h1 align="center">
   <img src="https://github.com/embeddings-benchmark/mteb/blob/main/docs/images/logos/mteb_logo/dots-icon.png?raw=true" alt="MTEB" width="28" style="vertical-align: middle; margin-right: 10px;"/> MTEB

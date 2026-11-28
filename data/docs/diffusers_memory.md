@@ -1,4 +1,4 @@
-Source : https://github.com/huggingface/diffusers/blob/main/docs/source/en/optimization/memory.md (récupéré le 2026-11-28)
+Source: https://github.com/huggingface/diffusers/blob/main/docs/source/en/optimization/memory.md (fetched 2026-11-28)
 
 <!--Copyright 2025 The HuggingFace Team. All rights reserved.
 
