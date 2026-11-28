@@ -3,7 +3,7 @@
 # Conseiller de modèles Hugging Face
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.11-red.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.15-red.svg)
 ![OpenAI](https://img.shields.io/badge/OpenAI-API-black.svg)
 ![Gradio](https://img.shields.io/badge/Gradio-6.31-orange.svg)
 ![MCP](https://img.shields.io/badge/MCP-server-purple.svg)
@@ -42,7 +42,7 @@ Les outils retenus à ce stade sont l'**API OpenAI** comme LLM, avec **Ollama** 
     ```bash
     uv sync
     ```
-    *Sous Windows et Linux, PyTorch est installé dans sa version CUDA 12.8. Sous macOS, c'est la version standard, qui utilise MPS.*
+    *PyTorch ne sert qu'à calculer les embeddings du RAG en local : aucun GPU n'est nécessaire.*
 3. Activer l'environnement *(facultatif, `uv run` suffit)* :
     ```bash
     # Linux
