@@ -61,6 +61,38 @@ The tools chosen so far are the **OpenAI API** as the LLM, with **Ollama** as an
 
 ---
 
+## Usage
+
+```bash
+uv run python app.py      # Gradio interface: assistant (levels 0 to 3), evaluation results, failure analysis
+uv run python eval.py     # replays tests.jsonl on the levels and writes runs/
+```
+
+**Level 2 (agent)** is a tool-calling loop written by hand in `src/hfrec/agent.py` (no framework): at most 8 steps and
+20 000 tokens, tool errors are sent back to the model, and the two actions (`write_shortlist`, `download_weights`) stop
+the loop until the user confirms. Before asking, the code checks the business rules (the models must exist, be
+compatible and fit in memory); a refused action is reported to the model instead. Each run is appended to
+`runs/traces/` as JSONL. During the evaluation, the user's answer comes from the test case and downloads are only logged.
+
+**Level 3 (MCP)** runs the same loop with the tools fetched from an MCP server (`src/hfrec/mcp_server.py`, stdio),
+so levels 2 and 3 differ only by the transport.
+
+To inspect the server or plug it into a client:
+
+```bash
+uv run mcp dev src/hfrec/mcp_server.py
+```
+
+Claude Desktop (`claude_desktop_config.json`), with the absolute path of this folder:
+
+```json
+{"mcpServers": {"hf-model-recommender": {"command": "uv", "args": ["run", "--directory", "/path/to/local-hf-model-recommender", "python", "-m", "hfrec.mcp_server"]}}}
+```
+
+The two tools that act return a confirmation request first and only run when called again with `confirmed=true`.
+
+---
+
 ## Sources
 - [Hugging Face Hub API](https://huggingface.co/docs/huggingface_hub/index)
 - [MTEB Leaderboard](https://huggingface.co/spaces/mteb/leaderboard)

@@ -97,7 +97,17 @@ def level1(question: str, c: Constraints | None, trace: Trace) -> Answer:
     return Answer(trace=trace, sources=sources, retrieved=[h.source for h in hits], **parse(r.text))
 
 
-LEVELS = {0: level0, 1: level1}
+def level2(question: str, c: Constraints | None, trace: Trace) -> Answer:
+    from hfrec import agent  # imported late: agent.py needs the prompts defined above
+    return agent.level2(question, c, trace)
+
+
+def level3(question: str, c: Constraints | None, trace: Trace) -> Answer:
+    from hfrec import mcp_client
+    return mcp_client.level3(question, c, trace)
+
+
+LEVELS = {0: level0, 1: level1, 2: level2, 3: level3}
 
 
 def answer(question: str, level: int, constraints: Constraints | None = None) -> Answer:
