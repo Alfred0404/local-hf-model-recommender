@@ -9,8 +9,6 @@ Les niveaux 2 et 3 ont été relancés après les deux corrections ci-dessous (p
 2. **multi-09, annonce sans action (niveau 2).** « Fais-moi une shortlist de modèles de traduction » : sur l'essai 2, l'agent vérifiait 6 modèles puis annonçait la liste sans appeler `write_shortlist` (19 000 tokens pour rien). Même correction. Le cas réussissait à l'essai 1 : c'est l'instabilité que mesure pass^3.
 3. **multi-01, filtre inventé (niveau 2).** L'agent passait à `check_compatibility` un `max_params_b` que l'utilisateur n'avait pas demandé ; la règle « paramètres inconnus » rejetait alors un bon modèle et l'agent s'abstenait 3 fois sur 3. Correction : l'outil n'accepte plus que le modèle fixe ses propres contraintes, seuls les filtres de l'utilisateur comptent.
 
-## Échecs restants
-
 4. **absent-02 et absent-04, hallucination malgré la recherche (niveaux 2 et 3).** Pour « Combien de paramètres a mistralai/Mistral-Large-3 ? » (absent de l'instantané), l'agent répondait avec un chiffre tiré de sa mémoire ; pour « Quand sort Llama 5 ? », il disait ne pas savoir mais classait sa réponse `answer`. Corrections : une règle de code force l'abstention quand la question nomme un modèle absent de l'instantané, et la consigne exige que les chiffres viennent des outils et que « je ne peux que spéculer » soit une abstention. Abstention : 0.833 puis 1.000 aux niveaux 2 et 3.
 
 ## Échecs restants
