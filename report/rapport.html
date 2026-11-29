@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Conseiller de modèles Hugging Face : rapport</title>
+<style>
+@page { size: A4; margin: 13mm 14mm; }
+* { box-sizing: border-box; }
+body { font: 9.3pt/1.36 "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 1mm; }
+.sub { color: #555; font-size: 8.5pt; margin-bottom: 3mm; }
+h2 { font-size: 11pt; margin: 4mm 0 1.2mm; padding-bottom: .6mm; border-bottom: 1.5px solid #d96b1e; color: #1c1c1e; }
+p { margin: 0 0 1.6mm; text-align: justify; }
+ul, ol { margin: 0 0 1.6mm; padding-left: 4.5mm; } li { margin-bottom: .6mm; }
+table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 1.5mm 0 2mm; }
+th, td { border: 1px solid #cfcfd4; padding: 1mm 1.5mm; text-align: right; }
+th { background: #f1f1f4; } td:first-child, th:first-child { text-align: left; }
+tr.best td { background: #fff4ea; font-weight: 600; }
+.small { font-size: 8pt; color: #444; }
+.two { display: flex; gap: 5mm; } .two > div { flex: 1; }
+.fail { margin-bottom: 1.8mm; } .fail b.t { color: #b4440f; }
+svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
+.page-break { break-before: page; }
+</style></head><body>
+
+<h1>Conseiller de modèles Hugging Face</h1>
+<div class="sub">Ethan Petain et Alfred de Vulpian · Mineure IA générative, parcours Texte · Dr. Issam Falih · 30 novembre 2026</div>
+
+<h2>1. Cas d'usage</h2>
+<p>Choisir un modèle ouvert sur le Hub Hugging Face prend du temps : il faut croiser la tâche, la langue, la licence et surtout la mémoire disponible, alors que la page d'un modèle ne dit presque jamais s'il tiendra sur une machine donnée. Notre assistant reçoit une demande (« un modèle d'embeddings multilingue sous licence permissive qui tourne sur mon portable ») et la configuration de l'utilisateur (RAM, VRAM, backend, détectés ou saisis), puis recommande une shortlist justifiée, avec ses sources. Il peut aussi, <b>après confirmation</b>, écrire la shortlist et télécharger les poids (plusieurs Go, irréversible).</p>
+<p>Le principe qui structure le projet : pour chaque cas de test, des règles codées en Python calculent l'<b>ensemble des modèles acceptables</b> (tâche, mémoire estimée par variante fp16, int8 ou q4, licence, langue, taille). Une recommandation est juste si et seulement si elle appartient à cet ensemble. L'évaluation est donc faite par du code, sans juge LLM, et se reproduit avec <code>python eval.py</code>. Le corpus est un instantané figé (28 novembre 2026) de 500 modèles sur 10 tâches, avec leurs fiches et la documentation du Hub (quantification, licences, MTEB). Le jeu de test compte <b>48 cas</b> : 24 réponses présentes dans les documents, 6 absentes (abstention attendue), 6 demandes ambiguës ou hors sujet, 12 tâches en plusieurs étapes.</p>
+
+<h2>2. Architecture</h2>
+<svg viewBox="0 0 760 232" width="100%" role="img" aria-label="Architecture en quatre niveaux">
+ <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#555"/></marker></defs>
+ <g font-size="10.5" fill="#1c1c1e">
+  <rect x="6" y="82" width="104" height="58" rx="6" fill="#f1f1f4" stroke="#999"/>
+  <text x="58" y="105" text-anchor="middle" font-weight="700">Interface Gradio</text>
+  <text x="58" y="120" text-anchor="middle" font-size="9">niveau 0 à 3, matériel,</text><text x="58" y="131" text-anchor="middle" font-size="9">confirmation, trace</text>
+  <rect x="136" y="82" width="100" height="58" rx="6" fill="#fff4ea" stroke="#d96b1e"/>
+  <text x="186" y="105" text-anchor="middle" font-weight="700">answer()</text>
+  <text x="186" y="120" text-anchor="middle" font-size="9">point d'entrée unique</text><text x="186" y="131" text-anchor="middle" font-size="9">de chaque niveau</text>
+  <rect x="266" y="6" width="190" height="34" rx="6" fill="#fff" stroke="#999"/><text x="361" y="26" text-anchor="middle">Niveau 0 : LLM seul, prompt soigné</text>
+  <rect x="266" y="48" width="190" height="52" rx="6" fill="#fff" stroke="#999"/><text x="361" y="64" text-anchor="middle">Niveau 1 : RAG</text>
+  <text x="361" y="78" text-anchor="middle" font-size="9">BM25 + embeddings bge-small, fusion RRF,</text><text x="361" y="90" text-anchor="middle" font-size="9">citations [n], abstention</text>
+  <rect x="266" y="108" width="190" height="60" rx="6" fill="#fff" stroke="#1c1c1e" stroke-width="1.6"/><text x="361" y="124" text-anchor="middle" font-weight="700">Niveau 2 : agent (boucle sans framework)</text>
+  <text x="361" y="138" text-anchor="middle" font-size="9">8 étapes, 20 000 tokens max, erreurs d'outils</text><text x="361" y="150" text-anchor="middle" font-size="9">renvoyées au modèle, arrêt avant action</text>
+  <rect x="266" y="176" width="190" height="50" rx="6" fill="#fff" stroke="#1c1c1e" stroke-width="1.6"/><text x="361" y="192" text-anchor="middle" font-weight="700">Niveau 3 : même boucle via MCP</text>
+  <text x="361" y="206" text-anchor="middle" font-size="9">serveur MCP (stdio) qui expose les mêmes</text><text x="361" y="218" text-anchor="middle" font-size="9">outils ; utilisable dans Claude Desktop</text>
+  <rect x="490" y="48" width="132" height="60" rx="6" fill="#eef5ee" stroke="#5c8a5c"/><text x="556" y="66" text-anchor="middle" font-weight="700">8 outils (JSON)</text>
+  <text x="556" y="80" text-anchor="middle" font-size="9">6 lecture : matériel, recherche,</text><text x="556" y="91" text-anchor="middle" font-size="9">docs, mémoire, compatibilité,</text><text x="556" y="102" text-anchor="middle" font-size="9">benchmarks</text>
+  <rect x="490" y="118" width="132" height="50" rx="6" fill="#fdecec" stroke="#b4440f"/><text x="556" y="136" text-anchor="middle" font-weight="700">2 actions</text>
+  <text x="556" y="150" text-anchor="middle" font-size="9">shortlist (écriture), télécharger</text><text x="556" y="161" text-anchor="middle" font-size="9">(irréversible) : confirmation</text>
+  <rect x="648" y="48" width="106" height="120" rx="6" fill="#f1f1f4" stroke="#999"/><text x="701" y="68" text-anchor="middle" font-weight="700">Règles métier</text>
+  <text x="701" y="83" text-anchor="middle" font-size="9">mémoire par variante,</text><text x="701" y="94" text-anchor="middle" font-size="9">licence, langue, tâche</text>
+  <text x="701" y="112" text-anchor="middle" font-size="9">vérité de l'évaluation</text><text x="701" y="123" text-anchor="middle" font-size="9">et garde-fou des</text><text x="701" y="134" text-anchor="middle" font-size="9">actions</text>
+  <text x="701" y="154" text-anchor="middle" font-size="9" font-weight="700">500 modèles figés</text>
+ </g>
+ <g stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#a)">
+  <path d="M110 111 H136"/><path d="M236 105 C250 105 250 24 266 24"/><path d="M236 108 C250 108 250 74 266 74"/><path d="M236 114 C250 114 250 138 266 138"/><path d="M236 120 C250 120 250 200 266 200"/>
+  <path d="M456 138 C470 138 470 78 490 78"/><path d="M456 200 C474 200 474 148 490 148"/><path d="M622 78 H648"/><path d="M622 143 H648"/>
+ </g>
+</svg>
+<p class="small">Chaque exécution écrit une trace JSONL (étapes, outils, arguments, tokens, durée). Avant de demander une confirmation, le code vérifie les règles : le modèle doit exister, être compatible et tenir en mémoire, sinon l'action est refusée et l'erreur revient au modèle. Au moins un composant est écrit sans framework : la boucle d'agent et la validation des actions.</p>
+
+<h2>3. Choix justifiés par des mesures</h2>
+<div class="two"><div>
+<p><b>Embeddings et recherche.</b> Nous avons comparé 4 modèles d'embeddings, seuls ou fusionnés avec BM25 (100 requêtes : 12 du jeu de test, 88 paraphrases écrites à partir de passages tirés au hasard).</p>
+<table><tr><th>Modèle</th><th>Mode</th><th>R@5</th><th>MRR</th><th>Indexation</th></tr>
+<tr><td>BM25 seul</td><td>-</td><td>0.970</td><td>0.873</td><td>-</td></tr>
+<tr><td>MiniLM-L6 (23M)</td><td>hybride</td><td>0.980</td><td>0.888</td><td>212 s</td></tr>
+<tr class="best"><td>bge-small (33M)</td><td>hybride</td><td>0.980</td><td>0.931</td><td>599 s</td></tr>
+<tr><td>bge-small</td><td>dense</td><td>0.960</td><td>0.911</td><td>599 s</td></tr>
+<tr><td>bge-base (109M)</td><td>hybride</td><td>1.000</td><td>0.937</td><td>1674 s</td></tr>
+<tr><td>e5-small multiling. (118M)</td><td>hybride</td><td>1.000</td><td>0.925</td><td>552 s</td></tr></table>
+<p>La fusion hybride (RRF) bat le dense pour chaque modèle (+0.02 à +0.07 de recall@5), car les utilisateurs citent l'identifiant exact d'un modèle, que les embeddings gèrent mal. Nous gardons <b>bge-small en hybride</b> : à 0.006 de MRR du meilleur, pour un tiers de sa taille et de son temps d'indexation, ce qui compte puisque l'évaluation reconstruit l'index sur CPU. Le modèle multilingue est le plus faible en dense : questions et corpus sont en anglais.</p>
+</div><div>
+<p><b>Découpage.</b> Trois tailles de chunks, même 100 requêtes, en hybride :</p>
+<table><tr><th>Caractères</th><th>Chunks</th><th>R@5</th><th>MRR</th><th>Indexation</th></tr>
+<tr><td>800</td><td>10 503</td><td>0.980</td><td>0.927</td><td>1070 s</td></tr>
+<tr class="best"><td>1500 (recouvr. 200)</td><td>7 953</td><td>0.980</td><td>0.931</td><td>cache</td></tr>
+<tr><td>2500</td><td>6 950</td><td>0.990</td><td>0.942</td><td>468 s</td></tr></table>
+<p>Les écarts sont de l'ordre de un ou deux sur 100 requêtes, donc dans le bruit. Nous retenons <b>1 500 caractères</b> : l'encodeur lit au plus 512 tokens, et 2 500 caractères seraient tronqués à l'encodage tout en allongeant de 65 % chaque prompt du niveau 1. Les chunks suivent les sections Markdown des fiches ; chaque modèle a aussi une « fiche synthèse » générée depuis ses métadonnées, pour que les faits structurés (licence, taille) soient retrouvables.</p>
+<p><b>Règles mémoire.</b> mémoire = paramètres × octets par paramètre (fp16 : 2, int8 : 1, int4 : 0,55) × 1,2 pour les activations et le cache ; « tient » à 90 % de la mémoire disponible, « confortablement » à 75 % ; sur CPU, 70 % de la RAM. Seules les précisions réellement exécutables par le backend comptent (CUDA : fp16, int8, int4 ; Mac : fp16 ; CPU : fp32). Ces constantes sont des choix de prudence, non mesurés sur des inférences réelles.</p>
+<p><b>Backbone unique.</b> Les quatre niveaux utilisent le même LLM (OpenAI, modèle gpt-6-luna) : sinon la comparaison entre niveaux ne signifierait rien.</p>
+</div></div>
+
+<h2>4. Résultats des niveaux 0 à 3</h2>
+<p>Un run complet sur les 48 cas (les cas multi-étapes sont lancés 3 fois et ne comptent pour pass^3 que si les 3 essais réussissent ; la confirmation de l'utilisateur est simulée et les téléchargements sont seulement journalisés).</p>
+<table>
+<tr><th>Niveau</th><th>Recall@5</th><th>MRR</th><th>Exactitude</th><th>Abstention</th><th>Fausses abst.</th><th>Précision / refus</th><th>Succès tâches</th><th>pass^3</th><th>Tokens / requête</th><th>Latence méd. (p90)</th></tr>
+<tr><td>0 · LLM seul</td><td>-</td><td>-</td><td>0.458</td><td>0.500</td><td>0.042</td><td>1.000</td><td>-</td><td>-</td><td>646</td><td>2.5 s (6.8)</td></tr>
+<tr><td>1 · RAG</td><td>0.917</td><td>0.843</td><td>0.542</td><td>1.000</td><td>0.417</td><td>0.833</td><td>-</td><td>-</td><td>1 410</td><td>2.2 s (2.8)</td></tr>
+<tr class="best"><td>2 · Agent</td><td>1.000</td><td>0.917</td><td>0.958</td><td>1.000</td><td>0.042</td><td>1.000</td><td>0.917</td><td>0.917</td><td>7 331</td><td>8.2 s (13.4)</td></tr>
+<tr><td>3 · MCP</td><td>0.917</td><td>0.875</td><td>0.917</td><td>1.000</td><td>0.083</td><td>1.000</td><td>0.889</td><td>0.833</td><td>8 094</td><td>9.7 s (15.0)</td></tr>
+</table>
+<p class="small">Exactitude : sur les 24 cas « doc », une réponse factuelle doit contenir la bonne valeur (motif vérifié par code), et une recommandation doit être non vide et incluse dans l'ensemble acceptable. Le tableau est sur 36 cas pour les niveaux 0 et 1 et 48 pour les niveaux 2 et 3 (les actions exigent l'agent). Le recall@5 du niveau 2 et 3 vient des passages renvoyés par l'outil de recherche de documents.</p>
+<ul>
+<li><b>Le RAG aide pour les faits, pas pour les recommandations.</b> Sur les questions factuelles, le niveau 0 répond déjà juste (0.917) ; le RAG apporte surtout la citation de sources et l'abstention (0.500 → 1.000). Sur les recommandations, il s'abstient à tort 9 fois sur 12 : la recherche ne sait pas appliquer une contrainte de mémoire.</li>
+<li><b>L'agent résout ce que le RAG ne peut pas</b> : l'exactitude des recommandations passe de 0.167 (RAG) à 0.917, parce que l'agent appelle les règles. Il y gagne les tâches multi-étapes (0.917), pour <b>5 fois plus de tokens</b> que le RAG et 11 fois plus que le LLM seul.</li>
+<li><b>MCP coûte environ 1,5 s de plus par requête</b> (démarrage du serveur et échanges stdio) et 10 % de tokens en plus, sans écart de qualité significatif : avec 12 tâches multi-étapes, une tâche en plus ou en moins déplace pass^3 de 0.083, et un second run a donné des écarts de cet ordre sur le niveau 3. Le niveau 3 apporte l'interopérabilité (mêmes outils dans Claude Desktop), pas de précision.</li>
+</ul>
+
+<h2 class="page-break">5. Analyse de 5 échecs</h2>
+<div class="fail"><b class="t">1. Hallucination d'un chiffre (modèle absent).</b> « Combien de paramètres a mistralai/Mistral-Large-3 ? » : ce modèle n'est pas dans l'instantané. Les recherches ramènent des fiches sans rapport, mais l'agent répond « 675 milliards » de mémoire au lieu de s'abstenir (niveaux 0 et 3 ; au niveau 2, une autre question du même type, sur la sortie de Llama 5, était classée « réponse » alors que le modèle disait ne pas savoir). <i>Cause :</i> rien n'oblige le modèle à sourcer un chiffre, et la recherche renvoie toujours cinq passages même s'ils sont hors sujet. <i>Correction :</i> une règle de code force l'abstention quand la question nomme un modèle absent de l'instantané, et la consigne exige que les chiffres viennent des outils. L'abstention passe de 0.833 à 1.000 aux niveaux 2 et 3.</div>
+<div class="fail"><b class="t">2. Action oubliée ou annoncée sans être exécutée.</b> « Ajoute-le à ma shortlist et télécharge-le » : après la confirmation de l'écriture, l'agent répondait sans jamais demander le téléchargement ; sur une autre tâche, il vérifiait six modèles puis annonçait la shortlist sans l'écrire (19 000 tokens pour rien), alors que le même cas avait réussi à l'essai précédent. <i>Cause :</i> le modèle considère la tâche finie dès qu'il l'a décrite. <i>Correction :</i> le résultat d'une action confirmée rappelle de relire la demande et d'appeler les actions restantes, et la consigne dit qu'annoncer n'exécute rien. Premier run : succès 0.778 et pass^3 0.667 au niveau 2 ; après : 0.917 et 0.917.</div>
+<div class="fail"><b class="t">3. Filtre inventé par le modèle.</b> « Trouve un modèle de résumé français qui tourne confortablement sur mon Mac, puis télécharge-le » : l'agent s'abstenait 3 fois sur 3. Il passait à l'outil de compatibilité une taille maximale que l'utilisateur n'avait pas demandée, et la règle « nombre de paramètres inconnu » rejetait alors un bon candidat. <i>Cause :</i> nous laissions le modèle surcharger les filtres de l'utilisateur. <i>Correction :</i> l'outil n'accepte plus de contraintes venant du modèle ; seules celles du panneau comptent.</div>
+<div class="fail"><b class="t">4. La vérité des règles contre le sens (NER français sous MIT).</b> Les trois modèles « acceptables » pour de la reconnaissance d'entités nommées en français sous licence MIT sont des modèles de ponctuation et de segmentation, étiquetés « token-classification » sur le Hub. L'agent le voit, juge qu'ils ne répondent pas à la demande et s'abstient 3 fois sur 3 (niveaux 2 et 3). <i>Cause :</i> la tâche du Hub est une étiquette grossière, et notre ensemble acceptable ne contient que des critères mesurables. Ici le modèle a probablement raison contre la référence, ce qui limite la validité de l'exactitude. <i>Piste :</i> ajouter un critère sémantique (mot-clé de tâche dans la fiche) ou retirer ces cas.</div>
+<div class="fail"><b class="t">5. Fausses abstentions du RAG sur les recommandations (niveau 1).</b> Sur 12 demandes de recommandation, le RAG s'abstient à tort 9 fois (fausses abstentions 0.417 : 10 abstentions sur les 24 cas « doc », dont une sur une question factuelle) : les cinq passages ramenés décrivent des modèles au hasard, jamais la liste de ceux qui tiennent dans 8 Go, donc le LLM, qui doit répondre uniquement avec les passages, déclare ne pas savoir. <i>Cause :</i> une recherche sémantique ne calcule pas de contrainte de mémoire. <i>Piste :</i> c'est précisément ce que règle l'agent ; pour le RAG seul, il faudrait pré-filtrer le corpus avec les règles avant la recherche.</div>
+
+<h2>6. Limites et coût</h2>
+<ul>
+<li><b>Échantillon et bruit.</b> 48 cas, un seul run par niveau : un cas pèse 0.02 à 0.04 selon la métrique, et le niveau 3 a varié d'un run à l'autre. Les différences inférieures à 0.05 entre les niveaux 2 et 3 ne sont pas significatives. Le jeu de test a été écrit par nous, avec l'ensemble acceptable calculé par nos propres règles : une erreur de règle fausse à la fois l'assistant et la mesure (échec 4).</li>
+<li><b>Biais des requêtes de recherche.</b> Les 88 paraphrases du benchmark d'embeddings ont été écrites à partir de passages de 1 500 caractères, ce qui peut favoriser cette taille ; les différences entre configurations sont de un ou deux sur 100 requêtes.</li>
+<li><b>Estimation mémoire non validée.</b> Les facteurs (1,2 d'overhead, 90 % et 75 %) sont des choix prudents, non confrontés à des mesures d'inférence réelles ; la latence n'est qu'approchée par la taille du modèle. Quand le nombre de paramètres est inconnu, le poids du fichier sert d'estimation, ce qui surestime les modèles déjà quantifiés.</li>
+<li><b>Instantané figé.</b> Les modèles sortis après le 28 novembre 2026 sont inconnus ; c'est voulu pour la reproductibilité, mais l'assistant n'est pas à jour.</li>
+<li><b>Coût.</b> Le run complet de l'évaluation a consommé environ 23 000 tokens au niveau 0, 51 000 au niveau 1, 528 000 au niveau 2 et 583 000 au niveau 3 (1,2 million au total, relances de correction non comprises) : un agent consomme en moyenne 11 fois les tokens d'un appel simple, et plus de 20 000 tokens sur un cas qui bouclait sur ses recherches avant la consigne qui les limite. La borne de 8 étapes et 20 000 tokens joue son rôle de garde-fou. Le coût en dollars dépend du tarif du modèle choisi ; l'index d'embeddings se calcule en local, sans appel d'API.</li>
+<li><b>Sécurité des actions.</b> Les téléchargements sont simulés pendant l'évaluation ; seule l'interface exécute un vrai téléchargement, et uniquement après un clic de confirmation. Aucune donnée personnelle n'est utilisée, et les clés restent hors du dépôt.</li>
+</ul>
+</body></html>
