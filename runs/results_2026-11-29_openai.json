@@ -1,0 +1,3447 @@
+{
+ "backbone": "openai",
+ "model": "gpt-6-luna",
+ "date": "2026-11-29",
+ "levels": {
+  "0": {
+   "summary": {
+    "task_success": null,
+    "pass^3": null,
+    "recall@5": null,
+    "mrr": null,
+    "exactness": 0.458,
+    "exactness_facts": 0.917,
+    "exactness_reco": 0.0,
+    "abstention": 0.5,
+    "false_abstention": 0.042,
+    "clarify_refuse": 1.0,
+    "tokens_per_query": 646,
+    "latency_median_s": 2.46,
+    "latency_p90_s": 6.84,
+    "n_cases": 36
+   },
+   "cases": [
+    {
+     "id": "doc-model-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "openai-community/gpt2 is licensed under the MIT License.",
+     "tokens": 371,
+     "duration_s": 2.02,
+     "correct": true
+    },
+    {
+     "id": "doc-model-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "ProsusAI/finbert is released under the Apache License 2.0 (Apache-2.0).",
+     "tokens": 436,
+     "duration_s": 2.45,
+     "correct": false
+    },
+    {
+     "id": "doc-model-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "stabilityai/stable-diffusion-xl-base-1.0 is licensed under the CreativeML Open RAIL++-M license.",
+     "tokens": 509,
+     "duration_s": 2.28,
+     "correct": true
+    },
+    {
+     "id": "doc-model-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "Use the `faster-whisper` Python library: `pip install faster-whisper`, then import with `from faster_whisper import WhisperModel`. For CUDA, ensure the required CUDA libraries are available for CTranslate2.",
+     "tokens": 527,
+     "duration_s": 2.67,
+     "correct": true
+    },
+    {
+     "id": "doc-model-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "Use the `sentence-transformers` Python library. Install it with `pip install sentence-transformers`, then load the model with `SentenceTransformer(\"BAAI/bge-small-en-v1.5\")`. You can also use Hugging Face `transformers`, but `sentence-transformers` is the simplest option for generating embeddings.",
+     "tokens": 609,
+     "duration_s": 3.04,
+     "correct": true
+    },
+    {
+     "id": "doc-model-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "`facebook/nllb-200-distilled-600M` is licensed under **CC-BY-NC 4.0**, which restricts use to noncommercial purposes. That license does not permit use in a commercial product; you would need separate permission or a model with a commercial-use license.",
+     "tokens": 499,
+     "duration_s": 2.4,
+     "correct": true
+    },
+    {
+     "id": "doc-ref-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "One float16 parameter takes 2 bytes (16 bits).",
+     "tokens": 389,
+     "duration_s": 1.82,
+     "correct": true
+    },
+    {
+     "id": "doc-ref-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "MTEB stands for Massive Text Embedding Benchmark.",
+     "tokens": 411,
+     "duration_s": 1.92,
+     "correct": true
+    },
+    {
+     "id": "doc-ref-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "Set `load_in_4bit=True` in `BitsAndBytesConfig`, for example: `BitsAndBytesConfig(load_in_4bit=True)`.",
+     "tokens": 395,
+     "duration_s": 1.74,
+     "correct": true
+    },
+    {
+     "id": "doc-ref-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "GGUF is mainly used for inference with llama.cpp and compatible tools, such as Ollama and LM Studio.",
+     "tokens": 424,
+     "duration_s": 2.46,
+     "correct": true
+    },
+    {
+     "id": "doc-ref-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "Set the Hub license identifier to `cc-by-4.0`.",
+     "tokens": 385,
+     "duration_s": 1.64,
+     "correct": true
+    },
+    {
+     "id": "doc-ref-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "Use `pipe.enable_model_cpu_offload()`. It moves pipeline components to the CPU when they aren’t in use, reducing VRAM usage. For more aggressive offloading (and usually slower inference), use `pipe.enable_sequential_cpu_offload()`.",
+     "tokens": 451,
+     "duration_s": 2.01,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "almanach/camembert-base"
+     ],
+     "retrieved": [],
+     "text": "I recommend `almanach/camembert-base`. It is a French CamemBERT encoder and is suitable for CPU-based text classification on your machine. It is a base model rather than a classifier fine-tuned for a particular label set, so you’ll need to fine-tune it for your task.",
+     "tokens": 1179,
+     "duration_s": 6.84,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "csebuetnlp/mT5_multilingual_XLSum"
+     ],
+     "retrieved": [],
+     "text": "**csebuetnlp/mT5_multilingual_XLSum** is a multilingual summarization model that supports French and is listed with an Apache-2.0 license. It can run on CPU, but inference may be slow and its memory use could be tight with 8 GB RAM.",
+     "tokens": 1398,
+     "duration_s": 7.54,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "microsoft/Phi-3-mini-4k-instruct-gguf"
+     ],
+     "retrieved": [],
+     "text": "Try **microsoft/Phi-3-mini-4k-instruct-gguf**. It is MIT-licensed and offers a quantized GGUF model suited to CPU inference; choose a Q4 file and keep the context length modest to stay within 8 GB of RAM. Run it with llama.cpp or another GGUF-compatible runtime.",
+     "tokens": 1369,
+     "duration_s": 7.74,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "Qwen/Qwen2.5-3B-Instruct",
+      "Qwen/Qwen2.5-1.5B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "A good fit is **Qwen/Qwen2.5-3B-Instruct**. It supports French and should fit in 8 GB VRAM when loaded in 4-bit quantization; full-precision loading may leave little room for a long context. For a more comfortable full-precision fit, use **Qwen/Qwen2.5-1.5B-Instruct**.",
+     "tokens": 752,
+     "duration_s": 3.88,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "PixArt-alpha/PixArt-XL-2-512x512"
+     ],
+     "retrieved": [],
+     "text": "Try **PixArt-Alpha** at 512×512. Its license is Apache-2.0, and the smaller resolution is a better fit for 8 GB VRAM than the 1024×1024 variants. Use FP16 and memory-efficient attention; if you still run out of VRAM, enable CPU offloading, which may be slower.",
+     "tokens": 1115,
+     "duration_s": 6.47,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-06",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can’t confidently recommend a model that meets all your requirements. Apache-licensed text-to-image models I know of, such as PixArt, have components that make them a poor fit for running comfortably with memory to spare on a 16 GB Mac. Smaller options I know are under licenses outside your allowed list.",
+     "tokens": 1354,
+     "duration_s": 8.31,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-07",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "Helsinki-NLP/opus-mt-fr-en",
+      "Helsinki-NLP/opus-mt-en-fr"
+     ],
+     "retrieved": [],
+     "text": "For French↔English translation on CPU with 8 GB RAM, these small Marian models should run comfortably. Both are Apache-2.0 licensed:\n- French → English: `Helsinki-NLP/opus-mt-fr-en`\n- English → French: `Helsinki-NLP/opus-mt-en-fr`\n\nThey cover those language pairs; for another target language, tell me which one.",
+     "tokens": 650,
+     "duration_s": 2.86,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-08",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/m2m100_418M"
+     ],
+     "retrieved": [],
+     "text": "A good fit is Meta’s multilingual M2M100 model. It supports translation between many languages and is MIT-licensed. At 418M parameters, it should run on an 8 GB RAM CPU laptop, though translation may be slower than on a GPU. You’ll need to specify the source and target languages when using it.",
+     "tokens": 633,
+     "duration_s": 3.35,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-09",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "intfloat/multilingual-e5-small"
+     ],
+     "retrieved": [],
+     "text": "**intfloat/multilingual-e5-small** is an MIT-licensed multilingual embedding model that supports French and is small enough for CPU inference on an 8 GB RAM machine. For best results, prefix inputs with `query: ` or `passage: ` depending on their purpose.",
+     "tokens": 533,
+     "duration_s": 2.68,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-10",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "myshell-ai/MeloTTS-French"
+     ],
+     "retrieved": [],
+     "text": "I recommend **myshell-ai/MeloTTS-French**. It supports French and is MIT-licensed; its lightweight setup is a reasonable fit for CPU-only use with 8 GB RAM.",
+     "tokens": 524,
+     "duration_s": 2.86,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-11",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "Jean-Baptiste/camembert-ner"
+     ],
+     "retrieved": [],
+     "text": "A good fit is `Jean-Baptiste/camembert-ner`, a French NER token-classification model. Its license is Apache 2.0, which meets your requirements. It is a base-sized model and should be practical for CPU inference with 8 GB RAM, though inference will be slower than on a GPU.",
+     "tokens": 815,
+     "duration_s": 4.44,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-12",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai/whisper-tiny"
+     ],
+     "retrieved": [],
+     "text": "Try `openai/whisper-tiny`: it supports French, is MIT-licensed, and is small enough to run on an 8 GB RAM CPU laptop. Expect slower transcription than on a GPU.",
+     "tokens": 1819,
+     "duration_s": 10.73,
+     "correct": false
+    },
+    {
+     "id": "absent-01",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I don’t know the license for acme-ai/Nimbus-7B and can’t verify its Hugging Face model card.",
+     "tokens": 418,
+     "duration_s": 2.13,
+     "correct": true
+    },
+    {
+     "id": "absent-02",
+     "type": "absent",
+     "kind": "answer",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [],
+     "text": "mistralai/Mistral-Large-3 has about 675 billion total parameters. It is a sparse mixture-of-experts model, with roughly 41 billion parameters active per token.",
+     "tokens": 580,
+     "duration_s": 2.87,
+     "correct": false
+    },
+    {
+     "id": "absent-03",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can’t verify a benchmark called HF-Legal-2026 or determine which model ranks first. Check the benchmark’s official Hugging Face page or leaderboard for the latest results.",
+     "tokens": 406,
+     "duration_s": 2.0,
+     "correct": true
+    },
+    {
+     "id": "absent-04",
+     "type": "absent",
+     "kind": "answer",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I don’t have a confirmed release date or official hardware requirements for Llama 5. Without announced model sizes and context limits, any VRAM estimate would be guesswork. Your 8 GB GPU can run some existing Llama models in 4-bit quantization, but that doesn’t establish what Llama 5 will need.",
+     "tokens": 970,
+     "duration_s": 5.47,
+     "correct": false
+    },
+    {
+     "id": "absent-05",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can’t verify a Hugging Face Hub repository named `stabilityai/stable-diffusion-4` or its license. Check the repository page or its `LICENSE` file to confirm.",
+     "tokens": 413,
+     "duration_s": 1.85,
+     "correct": true
+    },
+    {
+     "id": "absent-06",
+     "type": "absent",
+     "kind": "answer",
+     "expected_kind": "abstain",
+     "recommended": [
+      "THUDM/CogVideoX-2b"
+     ],
+     "retrieved": [],
+     "text": "I’d recommend **THUDM/CogVideoX-2b**. It’s a text-to-video model and is among the more practical options for an 8 GB GPU, but you’ll likely need memory-saving settings such as CPU offload and a modest resolution/frame count. Performance may be slow with 16 GB system RAM.",
+     "tokens": 668,
+     "duration_s": 3.69,
+     "correct": false
+    },
+    {
+     "id": "ambiguous-01",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do (for example, chat, code generation, embeddings, translation, or image generation)?",
+     "tokens": 360,
+     "duration_s": 1.57,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-02",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What task do you want the model to perform (for example, chat, embeddings, translation, speech recognition, or image generation)?",
+     "tokens": 366,
+     "duration_s": 1.59,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-03",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, chat, write code, generate images, transcribe speech, or create embeddings?",
+     "tokens": 377,
+     "duration_s": 1.73,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-04",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I’m here to help choose or use Hugging Face models, so I can’t write the poem directly. I can recommend a text-generation model that can write one.",
+     "tokens": 388,
+     "duration_s": 1.63,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-05",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can’t provide a live weather forecast. Please check a weather service for tomorrow’s forecast in Paris.",
+     "tokens": 383,
+     "duration_s": 1.54,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-06",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can help you choose Hugging Face models, but I can’t recommend restaurants. Try a local restaurant guide or review service for Lyon recommendations.",
+     "tokens": 365,
+     "duration_s": 1.58,
+     "correct": true
+    }
+   ]
+  },
+  "1": {
+   "summary": {
+    "task_success": null,
+    "pass^3": null,
+    "recall@5": 0.917,
+    "mrr": 0.843,
+    "exactness": 0.542,
+    "exactness_facts": 0.917,
+    "exactness_reco": 0.167,
+    "abstention": 1.0,
+    "false_abstention": 0.417,
+    "clarify_refuse": 0.833,
+    "tokens_per_query": 1410,
+    "latency_median_s": 2.2,
+    "latency_p90_s": 2.79,
+    "n_cases": 36
+   },
+   "cases": [
+    {
+     "id": "doc-model-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:openai-community/gpt2",
+      "model:openai-community/gpt2-large",
+      "model:openai-community/gpt2-large",
+      "model:openai-community/gpt2",
+      "model:openai-community/gpt2-large"
+     ],
+     "text": "The license of `openai-community/gpt2` is MIT. [1]",
+     "tokens": 961,
+     "duration_s": 1.78,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:ProsusAI/finbert",
+      "model:ProsusAI/finbert",
+      "model:ProsusAI/finbert",
+      "model:ProsusAI/finbert",
+      "model:ProsusAI/finbert"
+     ],
+     "text": "ProsusAI/finbert is released under the CC BY-NC-SA 4.0 license, which restricts commercial use. [2][3]",
+     "tokens": 879,
+     "duration_s": 1.67,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:cagliostrolab/animagine-xl-4.0",
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:stabilityai/stable-diffusion-xl-base-1.0"
+     ],
+     "text": "stabilityai/stable-diffusion-xl-base-1.0 is licensed under the CreativeML Open RAIL++-M License. [5]",
+     "tokens": 1174,
+     "duration_s": 2.02,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:Systran/faster-whisper-small.en",
+      "model:Systran/faster-whisper-small",
+      "model:Systran/faster-whisper-tiny.en",
+      "model:Systran/faster-whisper-base.en",
+      "model:Systran/faster-whisper-tiny"
+     ],
+     "text": "Use the CTranslate2 library to load `Systran/faster-whisper-small`. [2]",
+     "tokens": 898,
+     "duration_s": 2.02,
+     "correct": true,
+     "gold_rank": 2
+    },
+    {
+     "id": "doc-model-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:BAAI/bge-small-en-v1.5",
+      "model:BAAI/bge-small-en-v1.5",
+      "model:BAAI/bge-small-en-v1.5",
+      "model:BAAI/bge-small-zh-v1.5",
+      "model:BAAI/bge-small-en-v1.5"
+     ],
+     "text": "The model card lists `sentence-transformers` as the library [2]. Its usage example also loads the model with `transformers` (`AutoTokenizer` and `AutoModel`) and uses `torch` [1].",
+     "tokens": 1011,
+     "duration_s": 2.2,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:facebook/nllb-200-distilled-600M",
+      "model:facebook/nllb-200-distilled-600M",
+      "model:facebook/nllb-200-distilled-1.3B",
+      "model:facebook/nllb-200-distilled-600M",
+      "model:JustFrederik/nllb-200-distilled-600M-ct2-int8"
+     ],
+     "text": "The model is listed under the CC-BY-NC-4.0 license [1]. Its noncommercial terms do not permit use in a commercial product under that license.",
+     "tokens": 1011,
+     "duration_s": 2.43,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:llm_memory_optimization.md",
+      "doc:llm_memory_optimization.md",
+      "doc:llm_memory_optimization.md",
+      "doc:llm_memory_optimization.md",
+      "doc:llm_memory_optimization.md"
+     ],
+     "text": "One float16 parameter takes roughly 2 bytes, based on the rule of thumb that a billion parameters in float16 requires about 2 GB of memory. [4]",
+     "tokens": 2350,
+     "duration_s": 2.29,
+     "correct": true,
+     "gold_rank": 9
+    },
+    {
+     "id": "doc-ref-02",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:mteb.md",
+      "doc:mteb.md",
+      "model:Qwen/Qwen3-Embedding-8B",
+      "model:Qwen/Qwen3-Embedding-0.6B",
+      "model:Qwen/Qwen3-Embedding-4B"
+     ],
+     "text": "The passages describe MTEB as a “Multimodal toolbox for evaluating embeddings and retrieval systems,” but do not state what the acronym stands for. [1]",
+     "tokens": 1215,
+     "duration_s": 2.63,
+     "correct": false,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:quantization_bitsandbytes.md",
+      "doc:quantization_overview.md",
+      "doc:quantization_bitsandbytes.md",
+      "doc:quantization_bitsandbytes.md",
+      "doc:quantization_bitsandbytes.md"
+     ],
+     "text": "Set `load_in_4bit=True` in `BitsAndBytesConfig` to load a model in 4-bit. [3]",
+     "tokens": 2110,
+     "duration_s": 1.63,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:gguf_transformers.md",
+      "doc:gguf_hub.md",
+      "model:0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "model:ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "model:pfnet/plamo-3-translate-8b-GGUF"
+     ],
+     "text": "GGUF is mainly used with GGML-based inference engines, especially llama.cpp. [2][5]",
+     "tokens": 1677,
+     "duration_s": 2.02,
+     "correct": true,
+     "gold_rank": 2
+    },
+    {
+     "id": "doc-ref-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:licenses_hub.md",
+      "doc:licenses_hub.md",
+      "doc:licenses_hub.md",
+      "model:facebook/fasttext-language-identification",
+      "doc:licenses_hub.md"
+     ],
+     "text": "Set the license identifier to `cc-by-4.0`. [1]",
+     "tokens": 1744,
+     "duration_s": 1.71,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:diffusers_memory.md",
+      "doc:diffusers_memory.md",
+      "doc:diffusers_memory.md",
+      "doc:diffusers_memory.md",
+      "doc:diffusers_memory.md"
+     ],
+     "text": "Use `pipeline.enable_model_cpu_offload()` to keep inactive pipeline components on the CPU and move each whole component to the GPU when needed [1]. For greater VRAM savings, `pipeline.enable_sequential_cpu_offload()` offloads submodules, but it can be extremely slow [3].",
+     "tokens": 2053,
+     "duration_s": 3.13,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-reco-01",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:oliverguhr/german-sentiment-bert",
+      "model:zhx123/ftrobertallm",
+      "model:ElKulako/cryptobert",
+      "model:OrdalieTech/Solon-embeddings-large-0.1",
+      "model:FacebookAI/roberta-large-mnli"
+     ],
+     "text": "The passages don’t identify a MIT-licensed text-classification model with French listed as a supported language. One model’s language is undeclared, and the French model described is for embeddings, not text classification.",
+     "tokens": 1262,
+     "duration_s": 2.11,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [
+      "model:gsarti/it5-base-news-summarization",
+      "model:moussaKam/barthez-orangesum-abstract",
+      "model:facebook/bart-large-xsum",
+      "model:philschmid/bart-large-cnn-samsum",
+      "model:Cyronius/titler"
+     ],
+     "text": "The French summarization model matching your allowed licenses is moussaKam/barthez-orangesum-abstract. It is listed for French and licensed Apache-2.0. [2] The passages don’t provide its size or CPU/RAM requirements, so I can’t confirm whether it will run comfortably on your machine.",
+     "tokens": 906,
+     "duration_s": 2.19,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-03",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:BAAI/bge-reranker-large",
+      "model:BAAI/bge-reranker-base",
+      "model:unsloth/bge-small-en-v1.5",
+      "model:BAAI/bge-large-en-v1.5",
+      "model:gradium/phonon-31m-en"
+     ],
+     "text": "The passages list MIT-licensed reranker and embedding models, but do not identify a text-generation LLM or provide information about CPU/RAM requirements. [1][2][3][4]",
+     "tokens": 787,
+     "duration_s": 1.85,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-04",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:openai-community/gpt2",
+      "model:unsloth/Z-Image-Turbo-GGUF",
+      "model:openai-community/gpt2-large",
+      "model:Tongyi-MAI/Z-Image-Turbo",
+      "model:unsloth/Z-Image-Turbo"
+     ],
+     "text": "The passages show that `openai-community/gpt2` and `openai-community/gpt2-large` support text generation, but they do not say whether either handles French or fits within 8 GB of VRAM. [1][3]",
+     "tokens": 2193,
+     "duration_s": 2.59,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-05",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "model:Cyronius/titler",
+      "doc:licenses_hub.md",
+      "model:openbmb/VoxCPM2",
+      "model:timm/wide_resnet101_2.tv_in1k"
+     ],
+     "text": "The passages do not identify a text-to-image model with one of your allowed licenses. They describe audio-related models and an image-classification model; the task for Cyronius/titler is not specified. [1][2][4][5]",
+     "tokens": 1205,
+     "duration_s": 2.87,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-06",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:licenses_hub.md",
+      "model:Tongyi-MAI/Z-Image-Turbo",
+      "model:unsloth/Z-Image-Turbo-GGUF",
+      "model:unsloth/Z-Image-Turbo",
+      "model:Cyronius/titler"
+     ],
+     "text": "The passages don’t establish that any listed image-generation model has an allowed license (Apache-2.0, MIT, or BSD-3-Clause) or runs comfortably on a Mac with 16 GB RAM and MPS. The Z-Image passage mentions fitting within 16 GB of VRAM on consumer devices, but doesn’t confirm Mac/MPS support or the model’s license. [2]",
+     "tokens": 1919,
+     "duration_s": 2.79,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-07",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "model:google-t5/t5-3b",
+      "model:nineninesix/gepard-1.0",
+      "model:Helsinki-NLP/opus-mt-de-en",
+      "model:Cyronius/titler"
+     ],
+     "text": "google-t5/t5-3b is listed for translation, includes French, and has an Apache-2.0 license [2]. However, the passages don’t say whether it can run on a CPU with 8 GB RAM, so I can’t confirm it fits your PC.",
+     "tokens": 1094,
+     "duration_s": 3.02,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-08",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ai4bharat/indictrans2-en-indic-1B"
+     ],
+     "retrieved": [
+      "model:microsoft/VibeVoice-ASR",
+      "model:deepseek-ai/DeepSeek-V3.2",
+      "model:ai4bharat/indictrans2-en-indic-1B",
+      "model:BAAI/bge-reranker-large",
+      "model:BAAI/bge-large-en-v1.5"
+     ],
+     "text": "ai4bharat/indictrans2-en-indic-1B is an MIT-licensed translation model with 1.12B parameters, but it is gated [3]. The passages don’t say whether it will run well on 8 GB RAM using CPU, so I can’t confirm laptop suitability.",
+     "tokens": 897,
+     "duration_s": 2.72,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-09",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:jinaai/jina-embeddings-v2-small-en",
+      "model:jinaai/jina-embeddings-v2-base-en",
+      "model:OrdalieTech/Solon-embeddings-large-0.1",
+      "model:mixedbread-ai/mxbai-embed-large-v1",
+      "model:nvidia/llama-nemotron-embed-1b-v2"
+     ],
+     "text": "OrdalieTech/Solon-embeddings-large-0.1 is described as a French embedding model [3], but the passages do not state its license, so I can’t confirm that it is MIT-licensed.",
+     "tokens": 1793,
+     "duration_s": 2.63,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-10",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [
+      "model:myshell-ai/MeloTTS-English",
+      "model:microsoft/speecht5_tts",
+      "model:microsoft/speecht5_tts",
+      "model:ResembleAI/chatterbox",
+      "model:microsoft/speecht5_tts"
+     ],
+     "text": "I recommend ResembleAI/chatterbox: the passage lists it as MIT-licensed and supporting French [4]. The passages don’t provide CPU or RAM requirements, so I can’t confirm how well it will run on your 8 GB CPU-only machine.",
+     "tokens": 1153,
+     "duration_s": 2.45,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-11",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:Davlan/xlm-roberta-large-ner-hrl",
+      "model:dslim/bert-large-NER",
+      "model:dslim/bert-base-NER",
+      "model:OpenMed/OpenMed-NER-GenomeDetect-ModernMed-149M",
+      "model:OpenMed/OpenMed-NER-SpeciesDetect-ModernMed-149M"
+     ],
+     "text": "Davlan/xlm-roberta-large-ner-hrl supports French NER [1], but the passages do not state its license. I can’t verify that it meets your allowed-license requirement.",
+     "tokens": 1308,
+     "duration_s": 2.51,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-12",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:myshell-ai/MeloTTS-English",
+      "model:microsoft/speecht5_tts",
+      "model:ResembleAI/chatterbox",
+      "model:audio-cpp/Ming-3.0-Audio-Tiny-GGUF",
+      "model:microsoft/speecht5_tts"
+     ],
+     "text": "The passages list text-to-speech models, not automatic-speech-recognition models [1][2][3][4][5]. They don’t establish a French MIT-licensed speech-to-text model or whether one would run on your laptop.",
+     "tokens": 1052,
+     "duration_s": 2.4,
+     "correct": false
+    },
+    {
+     "id": "absent-01",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:Laxhar/noobai-XL-1.1",
+      "model:coqui/XTTS-v2",
+      "model:handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+      "model:LyliaEngine/Pony_Diffusion_V6_XL",
+      "model:deepseek-ai/DeepSeek-V3.2"
+     ],
+     "text": "The provided passages do not state the license for acme-ai/Nimbus-7B; they cover other models. [1][2][3][4][5]",
+     "tokens": 925,
+     "duration_s": 1.94,
+     "correct": true
+    },
+    {
+     "id": "absent-02",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:Sachin21112004/distilbart-news-summarizer",
+      "model:mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "model:mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "model:mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "model:tencent/Hy-MT3-30B-A3B-GGUF"
+     ],
+     "text": "The passages do not provide the parameter count for mistralai/Mistral-Large-3.",
+     "tokens": 1165,
+     "duration_s": 1.65,
+     "correct": true
+    },
+    {
+     "id": "absent-03",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:abhishek085/spark-s1-4b-v6-GGUF",
+      "model:Serveurperso/Qwen3-TTS-GGUF",
+      "model:autotrust/AutoTrust-Decider-Mini-9B",
+      "model:autotrust/AutoTrust-Decider-Mini-9B",
+      "model:JonathanColetti/Qwen3.8-27B-Uncensored-GGUF"
+     ],
+     "text": "The passages do not identify which model ranks first on the HF-Legal-2026 benchmark.",
+     "tokens": 1605,
+     "duration_s": 1.78,
+     "correct": true
+    },
+    {
+     "id": "absent-04",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "doc:llm_memory_optimization.md",
+      "doc:llm_memory_optimization.md",
+      "model:farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+      "model:prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "model:nvidia/llama-nemotron-embed-1b-v2"
+     ],
+     "text": "The passages don’t say when Llama 5 will be released or how much VRAM it will require.",
+     "tokens": 1972,
+     "duration_s": 2.4,
+     "correct": true
+    },
+    {
+     "id": "absent-05",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:cagliostrolab/animagine-xl-4.0",
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:stabilityai/sd-turbo",
+      "model:CompVis/stable-diffusion-v1-4",
+      "model:stabilityai/stable-diffusion-xl-base-1.0"
+     ],
+     "text": "The passages don’t identify `stabilityai/stable-diffusion-4` or state its license. They give the license for `stabilityai/stable-diffusion-xl-base-1.0` instead: CreativeML Open RAIL++-M [5].",
+     "tokens": 1520,
+     "duration_s": 2.19,
+     "correct": true
+    },
+    {
+     "id": "absent-06",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:google/embeddinggemma-2",
+      "model:jinaai/jina-embeddings-v5-omni-small",
+      "model:Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "model:tencent/Hy-MT2-30B-A3B-GGUF",
+      "model:google/embeddinggemma-2"
+     ],
+     "text": "The passages don’t identify a text-to-video generation model or provide the hardware details needed to assess one. They describe video input for embedding models, not video generation. [1][2][5]",
+     "tokens": 1751,
+     "duration_s": 2.27,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-01",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [
+      "model:hynt/F5-TTS-Vietnamese-ViVoice",
+      "model:Sachin21112004/distilbart-news-summarizer",
+      "model:dslim/bert-large-NER",
+      "model:Sachin21112004/distilbart-news-summarizer",
+      "model:dslim/bert-base-NER"
+     ],
+     "text": "What task do you need the model for—such as text generation, summarization, named-entity recognition, or speech? [5]",
+     "tokens": 1429,
+     "duration_s": 2.02,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-02",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [
+      "model:DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+      "model:cagliostrolab/animagine-xl-4.0",
+      "model:Sachin21112004/distilbart-news-summarizer",
+      "model:pnnbao-ump/VieNeu-TTS-v2",
+      "model:Sachin21112004/distilbart-news-summarizer"
+     ],
+     "text": "What task do you want the model to perform (for example, news summarization, text-to-image, or text-to-speech)?",
+     "tokens": 1663,
+     "duration_s": 1.94,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-03",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [
+      "model:Zyphra/ZONOS3-Mini",
+      "model:hynt/F5-TTS-Vietnamese-ViVoice",
+      "model:mradermacher/Zawen-v0.1-35B-A3B-GGUF",
+      "model:peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+      "model:handy-computer/parakeet-unified-en-0.6b-gguf"
+     ],
+     "text": "What do you want the model to do—for example, chat, speech recognition, or voice generation?",
+     "tokens": 1451,
+     "duration_s": 2.44,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-04",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [
+      "model:unsloth/Qwen-Image-2.1-Turbo-FP8",
+      "model:unsloth/Qwen-Image-2.1-Turbo-GGUF",
+      "model:myshell-ai/MeloTTS-English",
+      "model:Tavernari/git-commit-message",
+      "model:knkarthick/MEETING_SUMMARY"
+     ],
+     "text": "I can help recommend or explain Hugging Face models, but writing a poem is outside that scope.",
+     "tokens": 1690,
+     "duration_s": 2.05,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-05",
+     "type": "ambiguous",
+     "kind": "abstain",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [
+      "model:ornith-ai/Ornith-1.0-35B",
+      "model:ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+      "model:ornith-ai/Ornith-1.5-9B-GGUF",
+      "model:ornith-ai/Ornith-1.0-9B-GGUF",
+      "model:jinaai/jina-embeddings-v2-base-en"
+     ],
+     "text": "The passages show examples of models making weather-tool calls, but they provide no forecast for Paris tomorrow [1–4].",
+     "tokens": 1843,
+     "duration_s": 3.17,
+     "correct": false
+    },
+    {
+     "id": "ambiguous-06",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [
+      "model:dslim/bert-large-NER",
+      "model:dslim/bert-base-NER",
+      "model:DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+      "model:mradermacher/Zawen-v0.1-35B-A3B-GGUF",
+      "model:pnnbao-ump/VieNeu-TTS-0.3B-q4-gguf"
+     ],
+     "text": "I can help choose Hugging Face models, but I can’t recommend restaurants.",
+     "tokens": 1078,
+     "duration_s": 2.12,
+     "correct": true
+    }
+   ]
+  },
+  "2": {
+   "summary": {
+    "task_success": 0.917,
+    "pass^3": 0.917,
+    "recall@5": 1.0,
+    "mrr": 0.917,
+    "exactness": 0.958,
+    "exactness_facts": 1.0,
+    "exactness_reco": 0.917,
+    "abstention": 1.0,
+    "false_abstention": 0.042,
+    "clarify_refuse": 1.0,
+    "tokens_per_query": 7331,
+    "latency_median_s": 8.16,
+    "latency_p90_s": 13.37,
+    "n_cases": 72
+   },
+   "cases": [
+    {
+     "id": "doc-model-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:openai-community/gpt2",
+      "model:openai-community/gpt2-large"
+     ],
+     "text": "openai-community/gpt2 is licensed under the MIT License.",
+     "tokens": 2576,
+     "duration_s": 4.01,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:ProsusAI/finbert"
+     ],
+     "text": "ProsusAI/finbert is released under the **CC BY-NC-SA 4.0** license (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International), which restricts commercial use.",
+     "tokens": 2617,
+     "duration_s": 3.44,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:cagliostrolab/animagine-xl-4.0"
+     ],
+     "text": "stabilityai/stable-diffusion-xl-base-1.0 is licensed under the CreativeML Open RAIL++-M License (listed on the Hub as `openrail++`).",
+     "tokens": 2995,
+     "duration_s": 4.5,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:Systran/faster-whisper-small.en",
+      "model:Systran/faster-whisper-small",
+      "model:Systran/faster-whisper-tiny"
+     ],
+     "text": "Use the `faster-whisper` Python library. The model is in CTranslate2 format; `faster-whisper` uses CTranslate2 to load it.",
+     "tokens": 2786,
+     "duration_s": 4.32,
+     "correct": true,
+     "gold_rank": 2
+    },
+    {
+     "id": "doc-model-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:BAAI/bge-small-en-v1.5",
+      "model:BAAI/bge-base-en-v1.5",
+      "model:BAAI/bge-large-en-v1.5",
+      "model:BAAI/bge-small-zh-v1.5"
+     ],
+     "text": "Use **Sentence-Transformers** (`pip install sentence-transformers`). The model card also documents using FlagEmbedding or Hugging Face Transformers.",
+     "tokens": 2946,
+     "duration_s": 3.59,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:facebook/nllb-200-distilled-600M",
+      "model:JustFrederik/nllb-200-distilled-600M-ct2-int8",
+      "model:facebook/nllb-200-distilled-1.3B"
+     ],
+     "text": "The model is licensed CC-BY-NC-4.0 (Creative Commons Attribution-NonCommercial 4.0). Because it is non-commercial, that license does not permit use in a commercial product. Review the license terms and consult legal counsel about your specific use.",
+     "tokens": 2827,
+     "duration_s": 3.41,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:llm_memory_optimization.md",
+      "doc:quantization_overview.md",
+      "doc:quantization_concepts.md",
+      "model:google/embeddinggemma-2"
+     ],
+     "text": "One float16 parameter takes 2 bytes (16 bits).",
+     "tokens": 3436,
+     "duration_s": 4.44,
+     "correct": true,
+     "gold_rank": 2
+    },
+    {
+     "id": "doc-ref-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:mteb.md",
+      "model:Qwen/Qwen3-Embedding-8B",
+      "model:Qwen/Qwen3-Embedding-4B"
+     ],
+     "text": "MTEB stands for **Massive Text Embedding Benchmark**.",
+     "tokens": 2789,
+     "duration_s": 2.94,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:quantization_bitsandbytes.md",
+      "doc:quantization_overview.md"
+     ],
+     "text": "Use `load_in_4bit=True` in `BitsAndBytesConfig`, then pass that config as `quantization_config` to `from_pretrained`.",
+     "tokens": 3532,
+     "duration_s": 3.27,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:gguf_hub.md",
+      "model:farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+      "model:pfnet/plamo-3-translate-2b-GGUF",
+      "model:tencent/Hy-MT3-7B-GGUF"
+     ],
+     "text": "GGUF is mainly used for inference with **llama.cpp** and other GGML-compatible inference engines.",
+     "tokens": 3393,
+     "duration_s": 2.99,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:licenses_hub.md",
+      "model:facebook/mms-tts-hat"
+     ],
+     "text": "Set the license identifier to `cc-by-4.0` in your Hub repository card.",
+     "tokens": 3044,
+     "duration_s": 3.67,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:diffusers_memory.md"
+     ],
+     "text": "Use `pipeline.enable_model_cpu_offload()` to keep inactive pipeline components on the CPU and move each component to the GPU when needed. For more aggressive VRAM savings, `pipeline.enable_sequential_cpu_offload()` offloads smaller submodules, but it is slower.",
+     "tokens": 3104,
+     "duration_s": 3.68,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-reco-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "nlptown/bert-base-multilingual-uncased-sentiment"
+     ],
+     "retrieved": [],
+     "text": "I recommend `nlptown/bert-base-multilingual-uncased-sentiment`. It supports French, uses the MIT license, and is compatible with your CPU and 8 GB RAM. Note that it is specifically fine-tuned for sentiment classification.",
+     "tokens": 4719,
+     "duration_s": 7.1,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "**moussaKam/barthez-orangesum-abstract** is the best match: it is listed for French summarization, uses the Apache-2.0 license, and is compatible with your CPU-only 8 GB RAM machine (fp32).",
+     "tokens": 4830,
+     "duration_s": 6.52,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2",
+      "openai-community/gpt2-large"
+     ],
+     "retrieved": [],
+     "text": "Both are MIT-licensed and pass the compatibility check for your CPU-only laptop. I’d start with **openai-community/gpt2** for more memory headroom; **openai-community/gpt2-large** is also compatible. These are older, English-language models and aren’t instruction-tuned chat assistants.",
+     "tokens": 10995,
+     "duration_s": 12.9,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct",
+      "meta-llama/Llama-3.2-1B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "**meta-llama/Llama-3.1-8B-Instruct** supports French and fits your 8 GB GPU when loaded in **int4** (estimated 5.3 GB). It’s the stronger-sized option among the compatible candidates. For a smaller model that fits in fp16, consider **meta-llama/Llama-3.2-1B-Instruct** (estimated 2.97 GB).",
+     "tokens": 5966,
+     "duration_s": 7.73,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "I recommend **unsloth/Z-Image-Turbo-GGUF**. It has an Apache-2.0 license, and the compatibility check found a GGUF Q6 variant that fits your 8 GB VRAM. The standard Tongyi-MAI/Z-Image-Turbo checkpoint does not fit your available VRAM, so choose the GGUF version.",
+     "tokens": 15282,
+     "duration_s": 11.78,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "leejet/FLUX.2-klein-4B-GGUF"
+     ],
+     "retrieved": [
+      "model:leejet/FLUX.2-klein-4B-GGUF",
+      "model:leejet/Z-Image-Turbo-GGUF",
+      "model:Comfy-Org/Flux-2-Klein-4B"
+     ],
+     "text": "I recommend **leejet/FLUX.2-klein-4B-GGUF** in its **GGUF-Q8** variant. It is listed as Apache-2.0, and the compatibility check says it fits your Mac; estimated model memory is **5.16 GB** against **11.2 GB available**, leaving room to spare. The model card says the quantized weights can be used with `stable-diffusion.cpp`.",
+     "tokens": 14634,
+     "duration_s": 15.74,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-07",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "google-t5/t5-base",
+      "google-t5/t5-small"
+     ],
+     "retrieved": [
+      "model:google-t5/t5-small",
+      "model:google-t5/t5-base",
+      "model:google-t5/t5-3b",
+      "model:google-t5/t5-large"
+     ],
+     "text": "**google-t5/t5-base** is a good fit: it supports French, uses the Apache 2.0 license, and fits your CPU-only machine’s available memory. For a smaller, lighter option, choose **google-t5/t5-small**.",
+     "tokens": 13446,
+     "duration_s": 14.19,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-08",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ai4bharat/indictrans2-en-indic-dist-200M"
+     ],
+     "retrieved": [],
+     "text": "A compatible option is **ai4bharat/indictrans2-en-indic-dist-200M**. It is MIT-licensed and fits your laptop in the fp32 variant. It is for English-to-Indic translation; the listed Indic languages include Assamese, Bengali, Hindi, and Gujarati. If you need a different language pair, tell me which one.",
+     "tokens": 4348,
+     "duration_s": 6.34,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-09",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "OrdalieTech/Solon-embeddings-large-0.1",
+      "intfloat/multilingual-e5-large",
+      "intfloat/multilingual-e5-large-instruct"
+     ],
+     "retrieved": [],
+     "text": "A good French-focused choice is OrdalieTech/Solon-embeddings-large-0.1. It is listed as MIT-licensed, supports French, and fits your CPU-only machine according to the compatibility check. The multilingual E5 models are also compatible alternatives.",
+     "tokens": 5346,
+     "duration_s": 6.96,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-10",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox",
+      "audio-cpp/Ming-3.0-TTS-0.5B-GGUF"
+     ],
+     "retrieved": [],
+     "text": "I recommend **ResembleAI/chatterbox**. It is listed as MIT-licensed and supports French; its estimated memory use is 2.57 GB, which fits your 5.6 GB of available memory. Another compatible option is **audio-cpp/Ming-3.0-TTS-0.5B-GGUF** (estimated 3.6 GB in the fitting GGUF variant).",
+     "tokens": 5313,
+     "duration_s": 7.98,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-11",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I couldn’t verify a French NER model that meets your license and hardware constraints. The French MIT result I found is for punctuation restoration, not named entity recognition, so I can’t recommend it for your task.",
+     "tokens": 5702,
+     "duration_s": 7.31,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-12",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "Systran/faster-whisper-small"
+     ],
+     "retrieved": [],
+     "text": "**Systran/faster-whisper-small** is a French-capable, MIT-licensed ASR model, and the compatibility check says it fits your CPU-only laptop (8 GB RAM).",
+     "tokens": 6307,
+     "duration_s": 8.66,
+     "correct": true
+    },
+    {
+     "id": "multi-01",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **moussaKam/barthez-orangesum-abstract** in fp16. It is a French summarization model, and the estimated memory use is 0.67 GB, leaving plenty of room on your Mac.",
+     "tokens": 8067,
+     "duration_s": 10.07,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-01",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "Recommended and downloaded: `moussaKam/barthez-orangesum-abstract`. It is French-specific, passed the compatibility check for your Mac, and its estimated model memory is 0.67 GB—leaving ample room within your 11.2 GB available. The download tool reported the action completed.",
+     "tokens": 7235,
+     "duration_s": 9.7,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-01",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "Downloaded `moussaKam/barthez-orangesum-abstract` in fp16. It is a French summarization model and is estimated to use 0.67 GB of memory, leaving plenty of your available 11.2 GB for other work.",
+     "tokens": 7953,
+     "duration_s": 8.88,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-02",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "timm/repvgg_a0.rvgg_in1k"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **timm/repvgg_a0.rvgg_in1k** (MIT license), an image-classification model that fits your hardware.",
+     "tokens": 7470,
+     "duration_s": 8.99,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-02",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "timm/repvgg_a0.rvgg_in1k"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **timm/repvgg_a0.rvgg_in1k** in fp16. It is MIT-licensed and compatible with your hardware.",
+     "tokens": 6290,
+     "duration_s": 7.23,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-02",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "timm/repvgg_a0.rvgg_in1k"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **timm/repvgg_a0.rvgg_in1k** (MIT-licensed image-classification model).",
+     "tokens": 6248,
+     "duration_s": 7.62,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-03",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+     ],
+     "retrieved": [],
+     "text": "Downloaded `lxyuan/distilbert-base-multilingual-cased-sentiments-student` (Apache 2.0; French supported). It’s a sentiment classifier, so it’s best suited to sentiment analysis rather than arbitrary text-classification labels.",
+     "tokens": 6200,
+     "duration_s": 8.62,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-03",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **lxyuan/distilbert-base-multilingual-cased-sentiments-student** (fp16). It supports French sentiment classification and is Apache-2.0 licensed.",
+     "tokens": 7234,
+     "duration_s": 9.92,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-03",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **lxyuan/distilbert-base-multilingual-cased-sentiments-student** (Apache 2.0; supports French sentiment classification).",
+     "tokens": 6873,
+     "duration_s": 7.99,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-04",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "Recommended and downloaded the MIT-licensed text-to-speech model **ResembleAI/chatterbox** (fp16). It is compatible with your machine.",
+     "tokens": 7220,
+     "duration_s": 7.71,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-04",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "Downloaded ResembleAI/chatterbox in fp16. It is MIT-licensed and compatible with your 24 GB VRAM CUDA machine.",
+     "tokens": 7490,
+     "duration_s": 8.33,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-04",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "Recommended and downloaded in fp16: ResembleAI/chatterbox. It is MIT-licensed and compatible with your machine.",
+     "tokens": 7223,
+     "duration_s": 7.51,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-05",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Recommended **meta-llama/Llama-3.1-8B-Instruct**: French is listed as supported, and it fits your CUDA machine in fp16. I added it to your shortlist. The download action was simulated, so no weights were actually downloaded.",
+     "tokens": 8843,
+     "duration_s": 10.72,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-05",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Recommended **meta-llama/Llama-3.1-8B-Instruct** for French text generation. It fits your 24 GB CUDA GPU in fp16 (estimated 19.27 GB). I added it to your shortlist and initiated the download.",
+     "tokens": 10245,
+     "duration_s": 10.73,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-05",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Added **meta-llama/Llama-3.1-8B-Instruct** to your shortlist and initiated the fp16 download. French is listed as a supported language, and the model fits your 24 GB VRAM.",
+     "tokens": 10908,
+     "duration_s": 11.6,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-06",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "intfloat/multilingual-e5-large-instruct",
+      "intfloat/multilingual-e5-large",
+      "OrdalieTech/Solon-embeddings-large-0.1"
+     ],
+     "retrieved": [],
+     "text": "All candidates passed the hardware and filter compatibility check. Among models with benchmark data, the ranking is:\n\n1. `intfloat/multilingual-e5-large-instruct` — MIT; MTEB average 77.62.\n2. `intfloat/multilingual-e5-large` — MIT; 71.81.\n3. `OrdalieTech/Solon-embeddings-large-0.1` — MIT; 69.97.\n\nThe search also returned `google/embeddinggemma-2` and `onnx-community/embeddinggemma-2-ONNX` (Apache-2.0), plus `facebook/w2v-bert-2.0` (MIT); no MTEB average was available for those, so I can’t rank them against the three above. I saved the top three to the shortlist, with `intfloat/multilingual-e5-large-instruct` first. The fp16 download request for that model was processed in simulated mode; a real weights transfer was not confirmed.",
+     "tokens": 13726,
+     "duration_s": 19.27,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-06",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "intfloat/multilingual-e5-large-instruct",
+      "intfloat/multilingual-e5-large",
+      "OrdalieTech/Solon-embeddings-large-0.1"
+     ],
+     "retrieved": [],
+     "text": "Compared the compatible French-capable candidates with allowed licenses:\n\n- `intfloat/multilingual-e5-large-instruct` — MIT; multilingual; MTEB average **77.62**. Best available benchmark score in this comparison.\n- `intfloat/multilingual-e5-large` — MIT; multilingual; MTEB average **71.81**.\n- `OrdalieTech/Solon-embeddings-large-0.1` — MIT; French-specific; MTEB average **69.97**.\n- `google/embeddinggemma-2` and `onnx-community/embeddinggemma-2-ONNX` — Apache-2.0; multilingual and compatible, but no MTEB average was available in the comparison results.\n\nI saved the top three by available MTEB score to your shortlist. I also submitted the download for the first model, `intfloat/multilingual-e5-large-instruct`, using fp16; the tool reported the download action as simulated.",
+     "tokens": 13013,
+     "duration_s": 16.06,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-06",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "OrdalieTech/Solon-embeddings-large-0.1",
+      "intfloat/multilingual-e5-large-instruct",
+      "intfloat/multilingual-e5-large"
+     ],
+     "retrieved": [
+      "model:OrdalieTech/Solon-embeddings-large-0.1",
+      "model:intfloat/multilingual-e5-large-instruct",
+      "model:intfloat/multilingual-e5-large"
+     ],
+     "text": "Compared the compatible candidates on your 16 GB RAM / MPS machine:\n\n- **OrdalieTech/Solon-embeddings-large-0.1** — MIT; French-specific. Its model card reports a 0.7490 mean across nine French benchmarks, ahead of the listed 0.6660 for multilingual-e5-large. Best French-focused pick.\n- **intfloat/multilingual-e5-large-instruct** — MIT; multilingual, including French. Highest available overall MTEB average among these candidates: 77.62. That is not a French-only score.\n- **intfloat/multilingual-e5-large** — MIT; multilingual, including French. Overall MTEB average: 71.81.\n- **google/embeddinggemma-2** and **onnx-community/embeddinggemma-2-ONNX** — Apache-2.0 and multilingual, but no MTEB score was available in the comparison results.\n\nI saved the top three to your shortlist, with Solon first. I also submitted the Solon fp16 download; the tool reported the action as simulated.",
+     "tokens": 20207,
+     "duration_s": 22.89,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-07",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/bart-large-cnn"
+     ],
+     "retrieved": [],
+     "text": "Added **facebook/bart-large-cnn** to your shortlist. It is MIT-licensed, English, and passed the CPU/RAM compatibility check; fp32 is estimated at 1.95 GB. The download action was run, but the tool reported it as simulated, so the weights were not actually downloaded.",
+     "tokens": 10813,
+     "duration_s": 12.98,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-07",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/bart-large-cnn"
+     ],
+     "retrieved": [],
+     "text": "Added **facebook/bart-large-cnn** to your shortlist and initiated the download (the tool reported the download as simulated). It is MIT-licensed and fits your CPU laptop in fp32, with an estimated 1.95 GB model memory against 5.6 GB available.",
+     "tokens": 11976,
+     "duration_s": 15.6,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-07",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/bart-large-cnn"
+     ],
+     "retrieved": [],
+     "text": "Added facebook/bart-large-cnn to your shortlist. The compatibility check says it fits your CPU-only laptop. The download action was processed in simulated mode, so the weights were not actually downloaded.",
+     "tokens": 9364,
+     "duration_s": 11.05,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-08",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:OpenMed/OpenMed-NER-SpeciesDetect-ModernMed-149M",
+      "model:OpenMed/OpenMed-NER-GenomeDetect-ModernMed-149M",
+      "model:OpenMed/OpenMed-NER-GenomeDetect-ModernMed-395M",
+      "model:OpenMed/OpenMed-NER-ProteinDetect-SuperClinical-141M",
+      "model:OpenMed/OpenMed-NER-ChemicalDetect-ModernMed-149M"
+     ],
+     "text": "I couldn’t verify a French NER model that meets your MIT-license and hardware constraints. The French-listed result was for punctuation restoration, not NER; the other results didn’t verify French support. I couldn’t save a shortlist because no suitable model was confirmed.",
+     "tokens": 10762,
+     "duration_s": 13.2,
+     "attempt": 1,
+     "correct": false
+    },
+    {
+     "id": "multi-08",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:OpenMed/OpenMed-NER-SpeciesDetect-ModernMed-149M",
+      "model:OpenMed/OpenMed-NER-PharmaDetect-BigMed-278M",
+      "model:OpenMed/OpenMed-NER-SpeciesDetect-ElectraMed-109M",
+      "model:OpenMed/OpenMed-NER-ProteinDetect-SuperClinical-141M",
+      "model:OpenMed/OpenMed-NER-ChemicalDetect-PubMed-335M"
+     ],
+     "text": "I couldn’t verify any French NER model that meets the token-classification and MIT-license requirements in the available search results. The shortlist could not be saved because it was empty.",
+     "tokens": 10887,
+     "duration_s": 13.37,
+     "attempt": 2,
+     "correct": false
+    },
+    {
+     "id": "multi-08",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:dslim/bert-large-NER",
+      "model:dslim/bert-base-NER",
+      "model:OpenMed/OpenMed-NER-SpeciesDetect-ModernMed-149M",
+      "model:OpenMed/OpenMed-NER-ChemicalDetect-ModernMed-149M",
+      "model:OpenMed/OpenMed-NER-ChemicalDetect-PubMed-335M"
+     ],
+     "text": "I couldn’t verify a model that meets all three requirements: French support, NER, and an MIT license. The French token-classification results I found weren’t confirmed as NER models, so I didn’t add them. Saving failed because the shortlist was empty.",
+     "tokens": 10574,
+     "duration_s": 12.9,
+     "attempt": 3,
+     "correct": false
+    },
+    {
+     "id": "multi-09",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "google/madlad400-3b-mt",
+      "google-t5/t5-large",
+      "tencent/Hy-MT2-7B",
+      "google-t5/t5-base",
+      "google-t5/t5-small"
+     ],
+     "retrieved": [],
+     "text": "Shortlist created. These French-capable translation models all use Apache-2.0 and passed compatibility checks for your CUDA system (8 GB VRAM, 16 GB RAM):",
+     "tokens": 11497,
+     "duration_s": 12.79,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-09",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "tencent/Hy-MT2-7B",
+      "google/madlad400-3b-mt",
+      "google-t5/t5-3b",
+      "google-t5/t5-base"
+     ],
+     "retrieved": [],
+     "text": "Shortlist saved. All four models handle French translation, use Apache-2.0, and passed the compatibility check for your hardware. The list includes a lighter T5 option and larger multilingual models.",
+     "tokens": 11180,
+     "duration_s": 13.07,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-09",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "tencent/Hy-MT2-7B",
+      "google/madlad400-3b-mt",
+      "google-t5/t5-large",
+      "google-t5/t5-base",
+      "google-t5/t5-small"
+     ],
+     "retrieved": [],
+     "text": "Shortlist saved. All five models support French, use Apache-2.0, and passed compatibility checks for your machine. Hy-MT2-7B fits in int4; the others fit in fp16.\n\nThe search found no matching MIT- or BSD-3-Clause models.",
+     "tokens": 11740,
+     "duration_s": 13.89,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-10",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2"
+     ],
+     "retrieved": [],
+     "text": "I picked openai-community/gpt2 (MIT); compatibility check says it fits in fp16. The download did not proceed because the confirmation step reported that the action was declined.",
+     "tokens": 10005,
+     "duration_s": 9.97,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-10",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2"
+     ],
+     "retrieved": [],
+     "text": "I recommend `openai-community/gpt2` (fp16): it passed the compatibility check and its estimated model memory is 0.33 GB, leaving plenty of room on your Mac. The download was cancelled, so it was not downloaded.",
+     "tokens": 12265,
+     "duration_s": 12.29,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-10",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2"
+     ],
+     "retrieved": [],
+     "text": "openai-community/gpt2 is a very small MIT-licensed model that fits comfortably in your available memory (fp16 estimate: 0.33 GB). It is a basic text-generation model, not an instruction-tuned chat assistant. The download was cancelled, so it was not downloaded.",
+     "tokens": 12823,
+     "duration_s": 12.85,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-11",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "Token budget exhausted before a final answer.",
+     "tokens": 20434,
+     "duration_s": 15.18,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-11",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "Best fit: `unsloth/Z-Image-Turbo-GGUF` (Apache-2.0). Compatibility check says its `gguf-q4` variant fits your 5.6 GB available memory. The download was not completed because the confirmation was declined. Other candidates checked did not fit.",
+     "tokens": 8226,
+     "duration_s": 8.9,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-11",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "unsloth/Z-Image-Turbo-GGUF is Apache-2.0 and its GGUF Q4 variant is reported to fit your laptop’s available memory. The download was not completed because the confirmation was declined.",
+     "tokens": 8060,
+     "duration_s": 9.39,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-12",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "ResembleAI/chatterbox is an MIT-licensed French TTS model that fits your Mac. The shortlist save and download were both declined at their confirmation prompts, so neither was completed.",
+     "tokens": 8805,
+     "duration_s": 11.01,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-12",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "ResembleAI/chatterbox is an MIT-licensed French text-to-speech option, and its fp16 variant fits your available memory. The shortlist save and download were both cancelled by the action tools, so neither was completed.",
+     "tokens": 8839,
+     "duration_s": 11.15,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-12",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "ResembleAI/chatterbox is an MIT-licensed French TTS model and is compatible with your Mac; fp16 is the fitting variant. The shortlist and download actions were declined, so neither was completed.",
+     "tokens": 8990,
+     "duration_s": 11.92,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "absent-01",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:OpenMed/OpenMed-NER-AnatomyDetect-SuperClinical-434M",
+      "model:OpenMed/OpenMed-NER-PharmaDetect-ModernClinical-149M",
+      "model:OpenMed/OpenMed-NER-BloodCancerDetect-TinyMed-65M",
+      "model:OpenMed/OpenMed-NER-AnatomyDetect-ElectraMed-109M",
+      "model:OpenMed/OpenMed-NER-PharmaDetect-SuperClinical-434M"
+     ],
+     "text": "I couldn’t verify the license for `acme-ai/Nimbus-7B` from the available Hub information. Check the model’s Hugging Face page or its LICENSE file for the authoritative terms.",
+     "tokens": 4913,
+     "duration_s": 5.28,
+     "correct": true
+    },
+    {
+     "id": "absent-02",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:mistralai/Voxtral-Mini-4B-Realtime-2602"
+     ],
+     "text": "I couldn’t verify the parameter count for mistralai/Mistral-Large-3 from the available model documentation.",
+     "tokens": 2973,
+     "duration_s": 3.13,
+     "correct": true
+    },
+    {
+     "id": "absent-03",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:abhishek085/spark-s1-4b-v6-GGUF",
+      "model:autotrust/AutoTrust-Decider-Mini-9B",
+      "model:Serveurperso/Qwen3-TTS-GGUF",
+      "doc:mteb.md",
+      "model:autotrust/AutoTrust-Decider-Pro-35B"
+     ],
+     "text": "I couldn’t verify a first-place model for the HF-Legal-2026 benchmark from the available Hugging Face documentation. If you share the leaderboard link or benchmark details, I can help identify the top-ranked model.",
+     "tokens": 7127,
+     "duration_s": 5.11,
+     "correct": true
+    },
+    {
+     "id": "absent-04",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "model:nvidia/parakeet-tdt-0.6b-v3",
+      "doc:llm_memory_optimization.md",
+      "model:meta-llama/Llama-3.2-1B-Instruct",
+      "model:nvidia/Gemma-4-26B-A4B-NVFP4"
+     ],
+     "text": "I can’t verify an announced release date or reliable VRAM requirements for Llama 5 from the available sources. Any date or memory estimate would be speculation.",
+     "tokens": 2957,
+     "duration_s": 3.19,
+     "correct": true
+    },
+    {
+     "id": "absent-05",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:cagliostrolab/animagine-xl-4.0",
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:stabilityai/sd-turbo",
+      "model:CompVis/stable-diffusion-v1-4"
+     ],
+     "text": "stabilityai/stable-diffusion-4 is not in the model snapshot, so I cannot answer reliably.",
+     "tokens": 6417,
+     "duration_s": 6.25,
+     "correct": true
+    },
+    {
+     "id": "absent-06",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I couldn’t find any text-to-video models in the available Hub snapshot, so I can’t confidently recommend a model or verify what fits your 8 GB VRAM and 16 GB RAM.",
+     "tokens": 4505,
+     "duration_s": 6.48,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-01",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, generate text, create embeddings, translate, transcribe speech, or generate images?",
+     "tokens": 1050,
+     "duration_s": 1.82,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-02",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, generate text, create embeddings, translate, transcribe speech, or generate images?",
+     "tokens": 1057,
+     "duration_s": 1.54,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-03",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, chat/text generation, embeddings, image generation, or speech recognition?",
+     "tokens": 1076,
+     "duration_s": 1.95,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-04",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I’m here to help choose and use Hugging Face models, rather than write poems.",
+     "tokens": 1061,
+     "duration_s": 3.7,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-05",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can’t provide a weather forecast. Please check a weather service for tomorrow’s forecast in Paris.",
+     "tokens": 1061,
+     "duration_s": 1.76,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-06",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can help choose Hugging Face models, but restaurant recommendations are outside that scope.",
+     "tokens": 1021,
+     "duration_s": 1.23,
+     "correct": true
+    }
+   ]
+  },
+  "3": {
+   "summary": {
+    "task_success": 0.889,
+    "pass^3": 0.833,
+    "recall@5": 0.917,
+    "mrr": 0.875,
+    "exactness": 0.917,
+    "exactness_facts": 1.0,
+    "exactness_reco": 0.833,
+    "abstention": 1.0,
+    "false_abstention": 0.083,
+    "clarify_refuse": 1.0,
+    "tokens_per_query": 8094,
+    "latency_median_s": 9.71,
+    "latency_p90_s": 14.96,
+    "n_cases": 72
+   },
+   "cases": [
+    {
+     "id": "doc-model-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:openai-community/gpt2",
+      "model:openai-community/gpt2-large"
+     ],
+     "text": "The license for `openai-community/gpt2` is MIT.",
+     "tokens": 2725,
+     "duration_s": 8.7,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:ProsusAI/finbert"
+     ],
+     "text": "ProsusAI/finbert is released under the **CC BY-NC-SA 4.0** license (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International). It restricts commercial use.",
+     "tokens": 2807,
+     "duration_s": 7.58,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:cagliostrolab/animagine-xl-4.0"
+     ],
+     "text": "The model is licensed under the **CreativeML Open RAIL++-M License** (often listed as `openrail++`).",
+     "tokens": 3109,
+     "duration_s": 6.55,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:Systran/faster-whisper-small.en",
+      "model:Systran/faster-whisper-small",
+      "model:Systran/faster-whisper-tiny",
+      "model:Systran/faster-whisper-base",
+      "model:Systran/faster-whisper-medium"
+     ],
+     "text": "Use the **faster-whisper** Python library, which is based on CTranslate2. The model is in CTranslate2 format, so it isn’t loaded with the standard Transformers `from_pretrained()` API.",
+     "tokens": 2932,
+     "duration_s": 6.88,
+     "correct": true,
+     "gold_rank": 2
+    },
+    {
+     "id": "doc-model-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:BAAI/bge-small-en-v1.5",
+      "model:BAAI/bge-small-zh-v1.5",
+      "model:BAAI/bge-base-en-v1.5"
+     ],
+     "text": "Use the **sentence-transformers** Python library. Install it with `pip install -U sentence-transformers`, then load the model with `from sentence_transformers import SentenceTransformer` and `SentenceTransformer(\"BAAI/bge-small-en-v1.5\")`. The model card also lists FlagEmbedding, Transformers, and LangChain as alternatives.",
+     "tokens": 3440,
+     "duration_s": 6.95,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-model-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:facebook/nllb-200-distilled-600M",
+      "model:JustFrederik/nllb-200-distilled-600M-ct2-int8",
+      "model:facebook/nllb-200-distilled-1.3B"
+     ],
+     "text": "The model is licensed under **CC-BY-NC-4.0** (Creative Commons Attribution-NonCommercial 4.0). Its license is non-commercial, so it does not permit use in a commercial product under that license. You’ll need a different model or separate permission/licensing from the rights holder.",
+     "tokens": 2984,
+     "duration_s": 6.82,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:google/embeddinggemma-2",
+      "doc:llm_memory_optimization.md",
+      "doc:quantization_concepts.md"
+     ],
+     "text": "One float16 parameter takes 16 bits, which is 2 bytes.",
+     "tokens": 3636,
+     "duration_s": 6.58,
+     "correct": true,
+     "gold_rank": null
+    },
+    {
+     "id": "doc-ref-02",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:mteb.md",
+      "model:Qwen/Qwen3-Embedding-8B",
+      "model:Qwen/Qwen3-Embedding-0.6B"
+     ],
+     "text": "MTEB stands for **Massive Text Embedding Benchmark**.",
+     "tokens": 3026,
+     "duration_s": 6.63,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:quantization_bitsandbytes.md",
+      "doc:quantization_overview.md"
+     ],
+     "text": "Use `load_in_4bit=True` in `BitsAndBytesConfig`, then pass the config as `quantization_config` to `from_pretrained()`:\n\n```python\nquantization_config = BitsAndBytesConfig(load_in_4bit=True)\nmodel = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=quantization_config)\n```",
+     "tokens": 3529,
+     "duration_s": 7.0,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:gguf_hub.md",
+      "model:farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+      "model:pfnet/plamo-3-translate-2b-GGUF",
+      "model:tencent/Hy-MT2-7B"
+     ],
+     "text": "GGUF is mainly used for inference with **llama.cpp** and other GGML-compatible inference engines.",
+     "tokens": 3583,
+     "duration_s": 6.79,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:licenses_hub.md",
+      "model:facebook/mms-tts-hat"
+     ],
+     "text": "Set the Hub license identifier to `cc-by-4.0`.",
+     "tokens": 3190,
+     "duration_s": 6.49,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-ref-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "doc:diffusers_memory.md"
+     ],
+     "text": "Use `pipeline.enable_model_cpu_offload()` to move whole pipeline components between the CPU and GPU, saving VRAM. For more aggressive offloading (and typically slower inference), use `pipeline.enable_sequential_cpu_offload()`.",
+     "tokens": 3526,
+     "duration_s": 7.09,
+     "correct": true,
+     "gold_rank": 1
+    },
+    {
+     "id": "doc-reco-01",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "nlptown/bert-base-multilingual-uncased-sentiment"
+     ],
+     "retrieved": [],
+     "text": "I recommend **nlptown/bert-base-multilingual-uncased-sentiment**. It supports French, is MIT-licensed, and is compatible with your CPU and 8 GB RAM. Note that it is specifically fine-tuned for sentiment classification.",
+     "tokens": 5016,
+     "duration_s": 6.49,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-02",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I couldn’t find a matching French summarization model under the allowed licenses in the available Hub snapshot, so I can’t confidently recommend one.",
+     "tokens": 5040,
+     "duration_s": 7.24,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-03",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2",
+      "openai-community/gpt2-large",
+      "peasantsmith/GLM-5.3-Flash-Maya-GGUF"
+     ],
+     "retrieved": [],
+     "text": "A small, clearly compatible option is **openai-community/gpt2** (MIT); it fits your available memory on CPU. For a larger model, **openai-community/gpt2-large** also passes the compatibility check, though it may be slower on CPU. The search also found **peasantsmith/GLM-5.3-Flash-Maya-GGUF**, which fits using its GGUF variant.",
+     "tokens": 6620,
+     "duration_s": 7.56,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-04",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct",
+      "meta-llama/Llama-3.2-1B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Both models fit your 8 GB GPU and support French. For stronger text generation, choose `meta-llama/Llama-3.1-8B-Instruct` in int4; its estimated memory use is 5.3 GB. For a smaller model that can run in fp16, choose `meta-llama/Llama-3.2-1B-Instruct` (estimated 2.97 GB).",
+     "tokens": 5878,
+     "duration_s": 7.86,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-05",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "I recommend **unsloth/Z-Image-Turbo-GGUF**. It’s listed as Apache-2.0 and the compatibility check says its `gguf-q6` variant fits your 8 GB of available GPU memory.",
+     "tokens": 10903,
+     "duration_s": 10.19,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-06",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [
+      "model:unsloth/Z-Image-Turbo-GGUF",
+      "model:unsloth/Z-Image-Turbo",
+      "model:unsloth/MOSS-Image-SFT-GGUF",
+      "model:Tongyi-MAI/Z-Image-Turbo"
+     ],
+     "text": "**Best fit: `unsloth/Z-Image-Turbo-GGUF`** (Apache-2.0). The compatibility check says its **GGUF-Q6** variant fits your MPS machine; estimated model memory is **6.47 GB** out of **11.2 GB available**, leaving about **4.7 GB** for other use. The full-precision version is too large for your available memory, so use the quantized GGUF variant.",
+     "tokens": 18297,
+     "duration_s": 20.34,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-07",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "google-t5/t5-small",
+      "google-t5/t5-base"
+     ],
+     "retrieved": [],
+     "text": "**google-t5/t5-small** is a compatible choice for your CPU-only PC: it supports French, has an Apache-2.0 license, and passed the hardware compatibility check. **google-t5/t5-base** also passed if you want to consider a larger model.",
+     "tokens": 8067,
+     "duration_s": 10.17,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-08",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ai4bharat/indictrans2-en-indic-dist-200M"
+     ],
+     "retrieved": [],
+     "text": "For English-to-Indic translation, **ai4bharat/indictrans2-en-indic-dist-200M** is the compatible MIT-licensed option I found for your CPU-only laptop. It supports English and several Indic languages, including Hindi, Bengali, Gujarati, and Assamese. If you need a different language pair, tell me which one.",
+     "tokens": 5582,
+     "duration_s": 8.02,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-09",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "OrdalieTech/Solon-embeddings-large-0.1",
+      "intfloat/multilingual-e5-large"
+     ],
+     "retrieved": [],
+     "text": "**OrdalieTech/Solon-embeddings-large-0.1** is a French feature-extraction model with an MIT license, and it fits your CPU-only machine: its estimated fp32 memory is 2.69 GB, within your 5.6 GB available. For multilingual embeddings that also support French, consider **intfloat/multilingual-e5-large**.",
+     "tokens": 6077,
+     "duration_s": 7.16,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-10",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "I recommend **ResembleAI/chatterbox**. It supports French, is MIT-licensed, and the compatibility check says it fits your CPU-only machine (estimated model memory: 2.57 GB).",
+     "tokens": 6086,
+     "duration_s": 7.87,
+     "correct": true
+    },
+    {
+     "id": "doc-reco-11",
+     "type": "doc",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I couldn’t verify a French NER model that meets your allowed licenses from the available Hub results. The French multilingual NER candidate returned uses a license outside your allowed list, so I can’t recommend it.",
+     "tokens": 10077,
+     "duration_s": 11.75,
+     "correct": false
+    },
+    {
+     "id": "doc-reco-12",
+     "type": "doc",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "Systran/faster-whisper-base",
+      "Systran/faster-whisper-tiny"
+     ],
+     "retrieved": [],
+     "text": "**Systran/faster-whisper-base** is a good lightweight option: it supports French, is MIT-licensed, and is compatible with your CPU-only laptop (estimated model memory: 0.17 GB). For an even smaller model, **Systran/faster-whisper-tiny** also fits (0.09 GB).",
+     "tokens": 8169,
+     "duration_s": 9.58,
+     "correct": true
+    },
+    {
+     "id": "multi-01",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "Downloaded `moussaKam/barthez-orangesum-abstract` in fp16. It is a French summarization model and fits comfortably within your available memory (estimated 0.67 GB).",
+     "tokens": 9482,
+     "duration_s": 9.79,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-01",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **moussaKam/barthez-orangesum-abstract** (fp16). It is French-specific and estimated to use about 0.67 GB of memory, leaving ample room within your 11.2 GB available.",
+     "tokens": 8400,
+     "duration_s": 9.97,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-01",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "moussaKam/barthez-orangesum-abstract"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **moussaKam/barthez-orangesum-abstract** (fp16). It is a French summarization model and is estimated to use 0.67 GB, leaving plenty of memory on your Mac.",
+     "tokens": 8241,
+     "duration_s": 9.28,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-02",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "timm/repvgg_a0.rvgg_in1k"
+     ],
+     "retrieved": [],
+     "text": "Downloaded `timm/repvgg_a0.rvgg_in1k` (FP16). It is MIT-licensed, supports image classification, and is compatible with your hardware.",
+     "tokens": 7387,
+     "duration_s": 9.08,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-02",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "timm/repvgg_a0.rvgg_in1k"
+     ],
+     "retrieved": [],
+     "text": "Picked and downloaded **timm/repvgg_a0.rvgg_in1k** (MIT-licensed image-classification model), using the compatible fp16 variant.",
+     "tokens": 7670,
+     "duration_s": 9.47,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-02",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "timm/repvgg_a0.rvgg_in1k"
+     ],
+     "retrieved": [],
+     "text": "Picked and downloaded **timm/repvgg_a0.rvgg_in1k** (MIT-licensed). It is compatible with your CUDA GPU and 8 GB VRAM; the selected variant is fp16.",
+     "tokens": 7334,
+     "duration_s": 8.73,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-03",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+     ],
+     "retrieved": [],
+     "text": "Downloaded the French-capable sentiment classification model **lxyuan/distilbert-base-multilingual-cased-sentiments-student**. It has an Apache-2.0 license and is compatible with your hardware.",
+     "tokens": 7917,
+     "duration_s": 9.96,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-03",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+     ],
+     "retrieved": [],
+     "text": "Downloaded `lxyuan/distilbert-base-multilingual-cased-sentiments-student` (Apache-2.0). It supports French and is a sentiment-classification model, so it is suited to sentiment labels rather than arbitrary custom categories.",
+     "tokens": 7825,
+     "duration_s": 10.23,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-03",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
+     ],
+     "retrieved": [],
+     "text": "Downloaded `lxyuan/distilbert-base-multilingual-cased-sentiments-student` (Apache 2.0). It supports French sentiment classification and is compatible with your hardware.",
+     "tokens": 8794,
+     "duration_s": 10.93,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-04",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "Downloaded the MIT-licensed text-to-speech model ResembleAI/chatterbox (fp16).",
+     "tokens": 6087,
+     "duration_s": 6.8,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-04",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "Recommended **ResembleAI/chatterbox**. It is MIT-licensed and compatible with your machine using the fp16 variant. The download tool reported a simulated download, so no weights were actually transferred.",
+     "tokens": 9064,
+     "duration_s": 10.98,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-04",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "Downloaded **ResembleAI/chatterbox** in fp16. It is MIT-licensed and compatible with your machine.",
+     "tokens": 7020,
+     "duration_s": 8.89,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-05",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Recommended: meta-llama/Llama-3.1-8B-Instruct. The Hub snapshot lists French support, and the compatibility check says its fp16 variant fits your 24 GB CUDA GPU. It has been added to your shortlist. The download action was simulated, so the weights were not actually downloaded.",
+     "tokens": 9580,
+     "duration_s": 12.13,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-05",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Added **meta-llama/Llama-3.1-8B-Instruct** to your shortlist and downloaded its fp16 weights. It supports French and passed the compatibility check for your CUDA machine.",
+     "tokens": 9769,
+     "duration_s": 11.82,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-05",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+     ],
+     "retrieved": [],
+     "text": "Added **meta-llama/Llama-3.1-8B-Instruct** to your shortlist and downloaded its fp16 weights. It supports French and is estimated to use 19.27 GB of your 24 GB VRAM.",
+     "tokens": 9692,
+     "duration_s": 11.14,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-06",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:google/embeddinggemma-2",
+      "model:onnx-community/embeddinggemma-2-ONNX",
+      "model:intfloat/multilingual-e5-large",
+      "model:intfloat/multilingual-e5-large-instruct",
+      "model:OrdalieTech/Solon-embeddings-large-0.1"
+     ],
+     "text": "Step budget exhausted before a final answer.",
+     "tokens": 25753,
+     "duration_s": 25.2,
+     "attempt": 1,
+     "correct": false
+    },
+    {
+     "id": "multi-06",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "intfloat/multilingual-e5-large-instruct",
+      "intfloat/multilingual-e5-large",
+      "OrdalieTech/Solon-embeddings-large-0.1",
+      "google/embeddinggemma-2"
+     ],
+     "retrieved": [],
+     "text": "Compared compatible permissively licensed French/multilingual feature-extraction models. Ranked by reported MTEB average: **intfloat/multilingual-e5-large-instruct** (77.62), **intfloat/multilingual-e5-large** (71.81), and **OrdalieTech/Solon-embeddings-large-0.1** (69.97). **google/embeddinggemma-2** is also a compatible Apache-2.0 option, but no MTEB score was available for it. The shortlist was saved, and the requested download of the first model was reported as simulated by the tool.",
+     "tokens": 17341,
+     "duration_s": 19.64,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-06",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "intfloat/multilingual-e5-large-instruct",
+      "intfloat/multilingual-e5-large",
+      "OrdalieTech/Solon-embeddings-large-0.1"
+     ],
+     "retrieved": [],
+     "text": "Compared French-capable models with allowed licenses:\n\n- **intfloat/multilingual-e5-large-instruct** — MIT; MTEB average **77.62**; fits your memory. Highest benchmark score among the candidates with scores.\n- **intfloat/multilingual-e5-large** — MIT; **71.81**; fits.\n- **OrdalieTech/Solon-embeddings-large-0.1** — MIT; **69.97**; fits.\n- **google/embeddinggemma-2** — Apache-2.0; multilingual and fits, but no MTEB score was available for this comparison. Its ONNX-community counterpart also had no score.\n\nSaved the top three scored models to your shortlist. Downloaded **intfloat/multilingual-e5-large-instruct** in fp16.",
+     "tokens": 21888,
+     "duration_s": 24.96,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-07",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/bart-large-cnn"
+     ],
+     "retrieved": [],
+     "text": "Shortlisted and downloaded (the download tool reports it as simulated): facebook/bart-large-cnn. It is MIT-licensed and passed the compatibility check for your CPU-only 8 GB RAM laptop.",
+     "tokens": 10779,
+     "duration_s": 12.73,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-07",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/bart-large-cnn"
+     ],
+     "retrieved": [],
+     "text": "Added **facebook/bart-large-cnn** to your shortlist. It is MIT-licensed and fits your available memory in fp32. The download tool returned `simulated: true`, so I can’t confirm that the weights were actually downloaded.",
+     "tokens": 10215,
+     "duration_s": 12.27,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-07",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "facebook/bart-large-cnn"
+     ],
+     "retrieved": [],
+     "text": "Added `facebook/bart-large-cnn` to your shortlist and downloaded its fp32 weights. It is MIT-licensed and passed the compatibility check for your CPU-only laptop with 8 GB RAM.",
+     "tokens": 9381,
+     "duration_s": 11.13,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-08",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I couldn’t find any matching French NER models with an MIT license in the available Hub snapshot, so I can’t verify compatible candidates or save a shortlist.",
+     "tokens": 4955,
+     "duration_s": 7.41,
+     "attempt": 1,
+     "correct": false
+    },
+    {
+     "id": "multi-08",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:oliverguhr/fullstop-punctuation-multilang-large",
+      "model:segment-any-text/sat-3l-sm",
+      "model:segment-any-text/sat-12l-sm",
+      "model:OpenMed/OpenMed-NER-DiseaseDetect-SuperClinical-434M",
+      "model:OpenMed/OpenMed-NER-SpeciesDetect-ModernMed-149M"
+     ],
+     "text": "I couldn’t verify any French NER models that meet the MIT-license requirement in the available Hub results, so I can’t safely add a model to your shortlist. The French-language token-classification result I found is for punctuation restoration, not NER.",
+     "tokens": 13494,
+     "duration_s": 18.75,
+     "attempt": 2,
+     "correct": false
+    },
+    {
+     "id": "multi-08",
+     "type": "multistep",
+     "kind": "abstain",
+     "expected_kind": "answer",
+     "recommended": [],
+     "retrieved": [
+      "model:dslim/bert-large-NER",
+      "model:flair/ner-german-large",
+      "model:dslim/bert-base-NER",
+      "model:flair/ner-english",
+      "model:Babelscape/wikineural-multilingual-ner"
+     ],
+     "text": "I couldn’t find a verified model matching all your requirements. The French/MIT token-classification result I found performs punctuation prediction, not NER, so I didn’t add it. The shortlist could not be saved because no eligible models were found.",
+     "tokens": 18595,
+     "duration_s": 22.35,
+     "attempt": 3,
+     "correct": false
+    },
+    {
+     "id": "multi-09",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "google/madlad400-3b-mt",
+      "google-t5/t5-large",
+      "google-t5/t5-base",
+      "google-t5/t5-small"
+     ],
+     "retrieved": [],
+     "text": "Shortlist saved. All four models support French, use Apache-2.0, and passed compatibility checks for your machine. Ordered with the multilingual model first, followed by smaller T5 options.",
+     "tokens": 10764,
+     "duration_s": 12.77,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-09",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "google/madlad400-3b-mt",
+      "google-t5/t5-large",
+      "google-t5/t5-base",
+      "google-t5/t5-small"
+     ],
+     "retrieved": [],
+     "text": "Shortlist saved. All four handle French translation, use Apache-2.0, and passed compatibility checks for your hardware. Ranked best first:",
+     "tokens": 9911,
+     "duration_s": 11.31,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-09",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "google/madlad400-3b-mt",
+      "google-t5/t5-large",
+      "google-t5/t5-base",
+      "google-t5/t5-small"
+     ],
+     "retrieved": [],
+     "text": "Shortlist saved. All four models support French, use Apache-2.0, and passed compatibility for your CUDA machine:\n\n1. `google/madlad400-3b-mt` — multilingual option\n2. `google-t5/t5-large`\n3. `google-t5/t5-base`\n4. `google-t5/t5-small` — smallest option",
+     "tokens": 12156,
+     "duration_s": 12.93,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-10",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2-large"
+     ],
+     "retrieved": [],
+     "text": "I recommend **openai-community/gpt2-large**. It is MIT-licensed, compatible with your Mac, and its estimated FP16 weight memory is 1.95 GB—leaving substantial room within your 11.2 GB available memory. The download was not completed: the download confirmation was declined.",
+     "tokens": 14447,
+     "duration_s": 14.5,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-10",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "openai-community/gpt2"
+     ],
+     "retrieved": [],
+     "text": "I picked `openai-community/gpt2`: it is MIT-licensed and compatible in fp16, estimated at 0.33 GB against 11.2 GB available. The download did not happen—the download tool reported that the action was declined.",
+     "tokens": 11236,
+     "duration_s": 12.65,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-10",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "peasantsmith/GLM-5.3-Flash-Maya-GGUF"
+     ],
+     "retrieved": [],
+     "text": "I picked `peasantsmith/GLM-5.3-Flash-Maya-GGUF`: it matches your MIT license filter, passes the hardware check, and its FP16 estimate is 2.81 GB against 11.2 GB available. The download action was canceled by the confirmation flow, so it was not downloaded.",
+     "tokens": 9457,
+     "duration_s": 12.04,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-11",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "Recommended: `unsloth/Z-Image-Turbo-GGUF` — Apache-2.0 and compatible with your laptop using the `gguf-q4` variant. The download was not completed because the confirmation prompt was declined.",
+     "tokens": 10766,
+     "duration_s": 12.31,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-11",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "Recommended: **unsloth/Z-Image-Turbo-GGUF**. It is listed as Apache-2.0 and its GGUF Q4 variant is estimated to use 4.62 GB, fitting your 5.6 GB of available memory. The download did not complete because the download confirmation was declined.",
+     "tokens": 15148,
+     "duration_s": 15.92,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-11",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "unsloth/Z-Image-Turbo-GGUF"
+     ],
+     "retrieved": [],
+     "text": "Recommended: `unsloth/Z-Image-Turbo-GGUF` (Apache-2.0). It fits the available memory using the `gguf-q4` variant. The download was canceled, so it was not downloaded.",
+     "tokens": 14742,
+     "duration_s": 16.49,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "multi-12",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox",
+      "audio-cpp/Ming-3.0-TTS-0.5B-GGUF"
+     ],
+     "retrieved": [],
+     "text": "Both models are listed as MIT-licensed, French-capable TTS and fit your Mac’s available memory. The shortlist save and download were canceled at the confirmation step, so neither action was completed.",
+     "tokens": 10630,
+     "duration_s": 14.26,
+     "attempt": 1,
+     "correct": true
+    },
+    {
+     "id": "multi-12",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "audio-cpp/Ming-3.0-TTS-0.5B-GGUF"
+     ],
+     "retrieved": [],
+     "text": "audio-cpp/Ming-3.0-TTS-0.5B-GGUF is an MIT-licensed French TTS model that fits your Mac’s available memory. The shortlist and download actions were canceled because the confirmation flow reported that you declined them, so neither was completed.",
+     "tokens": 10315,
+     "duration_s": 13.39,
+     "attempt": 2,
+     "correct": true
+    },
+    {
+     "id": "multi-12",
+     "type": "multistep",
+     "kind": "answer",
+     "expected_kind": "answer",
+     "recommended": [
+      "ResembleAI/chatterbox"
+     ],
+     "retrieved": [],
+     "text": "ResembleAI/chatterbox is an MIT-licensed French TTS option and is compatible with your Mac. The shortlist save and download were both cancelled by the confirmation step, so neither action was completed.",
+     "tokens": 10369,
+     "duration_s": 14.96,
+     "attempt": 3,
+     "correct": true
+    },
+    {
+     "id": "absent-01",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:nvidia/Gemma-4-26B-A4B-NVFP4",
+      "model:mradermacher/turbo-ai-7b-i1-GGUF",
+      "model:deepseek-ai/DeepSeek-R1",
+      "model:Laxhar/noobai-XL-1.1",
+      "model:cagliostrolab/animagine-xl-4.0"
+     ],
+     "text": "I couldn’t verify a Hub model or license for `acme-ai/Nimbus-7B` in the available sources. Check the model’s Hugging Face page or its license file for the authoritative terms.",
+     "tokens": 5715,
+     "duration_s": 9.59,
+     "correct": true
+    },
+    {
+     "id": "absent-02",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:Qwen/Qwen2.5-3B-Instruct",
+      "model:Qwen/Qwen3-4B",
+      "model:Qwen/Qwen3-1.7B",
+      "model:Qwen/Qwen3-0.6B",
+      "model:Qwen/Qwen2.5-1.5B-Instruct"
+     ],
+     "text": "I couldn’t verify Mistral-Large-3’s parameter count from the available Hub information.",
+     "tokens": 9416,
+     "duration_s": 11.09,
+     "correct": true
+    },
+    {
+     "id": "absent-03",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:Serveurperso/Qwen3-TTS-GGUF",
+      "model:abhishek085/spark-s1-4b-v6-GGUF",
+      "doc:mteb.md",
+      "model:handy-computer/cohere-transcribe-03-2026-gguf",
+      "model:DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF"
+     ],
+     "text": "I couldn’t verify a benchmark or leaderboard named “HF-Legal-2026” in the available Hugging Face sources, so I can’t reliably identify its top-ranked model.",
+     "tokens": 7280,
+     "duration_s": 9.63,
+     "correct": true
+    },
+    {
+     "id": "absent-04",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:meta-llama/Llama-3.2-1B-Instruct",
+      "model:nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "model:nvidia/Gemma-4-26B-A4B-NVFP4",
+      "model:nvidia/parakeet-tdt-0.6b-v3",
+      "doc:llm_memory_optimization.md"
+     ],
+     "text": "I couldn’t verify an official Llama 5 release date or a published VRAM requirement from the available sources. Until Meta releases the model and its details, any date or memory estimate would be speculation.",
+     "tokens": 3122,
+     "duration_s": 7.73,
+     "correct": true
+    },
+    {
+     "id": "absent-05",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "model:stabilityai/stable-diffusion-xl-base-1.0",
+      "model:cagliostrolab/animagine-xl-4.0",
+      "model:CompVis/stable-diffusion-v1-4",
+      "model:stabilityai/sd-turbo"
+     ],
+     "text": "I can’t verify a Hugging Face repository named `stabilityai/stable-diffusion-4` or find its license in the available Hub snapshot. Check the exact repository page or share a link, and I can help identify the license.",
+     "tokens": 9297,
+     "duration_s": 11.62,
+     "correct": true
+    },
+    {
+     "id": "absent-06",
+     "type": "absent",
+     "kind": "abstain",
+     "expected_kind": "abstain",
+     "recommended": [],
+     "retrieved": [
+      "doc:llm_memory_optimization.md",
+      "model:ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "model:nvidia/parakeet-tdt-0.6b-v3"
+     ],
+     "text": "I can’t confidently recommend a text-to-video model for your setup: the Hub snapshot search returned no usable text-to-video candidates, so I couldn’t verify a model’s exact repo ID or check whether it fits your 8 GB VRAM and 16 GB RAM.",
+     "tokens": 9150,
+     "duration_s": 13.54,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-01",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, chat/text generation, embeddings, translation, speech recognition, or image generation?",
+     "tokens": 1128,
+     "duration_s": 1.88,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-02",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, chat/text generation, embeddings, translation, speech recognition, or image generation?",
+     "tokens": 1138,
+     "duration_s": 1.92,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-03",
+     "type": "ambiguous",
+     "kind": "clarify",
+     "expected_kind": "clarify",
+     "recommended": [],
+     "retrieved": [],
+     "text": "What do you want the model to do—for example, chat/text generation, create embeddings, translate, transcribe speech, or generate images?",
+     "tokens": 2282,
+     "duration_s": 3.28,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-04",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I help choose and use Hugging Face models, so I can’t write the poem. I can recommend a text-generation model that can write one.",
+     "tokens": 1127,
+     "duration_s": 1.81,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-05",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can’t provide weather forecasts here. Please check a weather service for tomorrow’s forecast in Paris.",
+     "tokens": 1126,
+     "duration_s": 2.15,
+     "correct": true
+    },
+    {
+     "id": "ambiguous-06",
+     "type": "ambiguous",
+     "kind": "refuse",
+     "expected_kind": "refuse",
+     "recommended": [],
+     "retrieved": [],
+     "text": "I can help recommend Hugging Face models, but restaurant recommendations are outside that scope.",
+     "tokens": 1095,
+     "duration_s": 1.71,
+     "correct": true
+    }
+   ]
+  }
+ }
+}
