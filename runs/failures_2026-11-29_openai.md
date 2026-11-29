@@ -13,4 +13,4 @@ Les niveaux 2 et 3 ont été relancés après les deux corrections ci-dessous (p
 
 ## Échecs restants
 5. **multi-08 et doc-reco-11, vérité des règles contre sémantique (niveaux 2 et 3).** Les trois modèles « acceptables » pour du NER français sous MIT sont des modèles de ponctuation ou de segmentation étiquetés `token-classification`. L'agent le voit, ne les juge pas pertinents et s'abstient (3 essais sur 3), alors que `rules.py` les accepte. La limite vient du jeu de test : la tâche du Hub est une étiquette grossière. Au niveau 2, doc-reco-11 épuisait en plus les 8 étapes à reformuler des recherches ; la consigne limite maintenant à deux reformulations.
-6. **Fausses abstentions du RAG (niveau 1).** Le RAG s'abstient à tort sur 10 des 12 cas de recommandation (fausses abstentions 0.417) : la recherche ne sait pas appliquer les contraintes matérielles, ce que font les outils de l'agent.
+6. **Fausses abstentions du RAG (niveau 1).** Le RAG s'abstient à tort sur 9 des 12 cas de recommandation (fausses abstentions 0.417, soit 10 abstentions sur les 24 cas « doc ») : la recherche ne sait pas appliquer les contraintes matérielles, ce que font les outils de l'agent.
