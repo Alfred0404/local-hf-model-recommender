@@ -5,6 +5,7 @@ The loop talks to a ToolSet: LocalTools here (level 2) or McpTools in mcp_client
 """
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,6 +26,10 @@ check_compatibility (and estimate_memory) before recommending, search_docs for f
   to save a shortlist or download a model. If a tool returns an error, read it and fix your call.
 - When the user asks for an action (save, shortlist, download), you MUST call the tool: describing the result in
   your answer does not do it. If they ask for several actions, call each one, one after the other.
+- Facts and numbers (parameters, licenses, dates, VRAM) must come from tool results, never from your memory.
+  If the tools do not give the information, or you could only speculate, say so with kind = "abstain",
+  even if you can add general remarks.
+- Do not search endlessly: after two reworded searches with no usable result, stop and answer or abstain.
 - If the tools do not give the answer, kind = "abstain"; if the request is too vague or off topic,
   kind = "clarify" or "refuse", exactly as before. Finish with the JSON answer."""
 
@@ -84,6 +89,15 @@ class State:
 PENDING: dict[str, State] = {}  # run_id -> state of a run waiting for the user
 
 
+REPO_ID = re.compile(r"\b[\w.-]+/[\w.-]+\b")
+
+
+def unknown_models(question: str) -> list[str]:
+    """Repo ids named in the question that are not in the snapshot: the assistant knows nothing about them."""
+    known = {m["id"].lower() for m in tools.rules.load_snapshot()}
+    return [i for i in REPO_ID.findall(question) if i.lower() not in known]
+
+
 def run(question: str, c: Constraints | None, trace: Trace, toolset) -> Answer:
     context = describe(c)
     user = f"{context}\n\nQuestion: {question}" if context else question
@@ -111,6 +125,11 @@ def loop(state: State) -> Answer:
         history += r.output
         if not r.tool_calls:
             out = parse(r.text)
+            if missing := unknown_models(trace.question) if out["kind"] == "answer" else []:
+                # Business rule checked by code: nothing is known about a model that is not in the snapshot.
+                trace.add({"type": "guard", "rule": "unknown_model", "models": missing})
+                out = {"kind": "abstain", "recommended": [],
+                       "text": f"{', '.join(missing)} is not in the model snapshot, so I cannot answer reliably."}
             trace.stopped_reason = "final_answer"
             toolset.close()
             trace.duration_s += time.perf_counter() - t_loop

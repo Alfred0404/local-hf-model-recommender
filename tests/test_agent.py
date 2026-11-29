@@ -150,3 +150,15 @@ def test_confirmed_action_result_reminds_the_model_of_the_other_actions(script):
     agent.resume(a, confirmed=True)
     assert "another action" in seen[-1][-1]["output"]
     assert "MUST call the tool" in agent.AGENT_RULES
+
+
+def test_unknown_model_in_question_forces_abstention(script):
+    script([final(text="It has 675B parameters.")])
+    a = levels.answer("How many parameters does mistralai/Mistral-Large-3 have?", 2, C)
+    assert a.kind == "abstain" and "not in the model snapshot" in a.text
+    assert any(s.get("rule") == "unknown_model" for s in a.trace.steps)
+
+
+def test_known_model_in_question_is_not_blocked(script):
+    script([final(text="MIT.")])
+    assert levels.answer(f"What is the license of {good_model()}?", 2, C).kind == "answer"
