@@ -68,6 +68,11 @@ uv run python app.py      # Gradio interface: assistant (levels 0 to 3), evaluat
 uv run python eval.py     # replays tests.jsonl on the levels and writes runs/
 ```
 
+Deliverables:
+- `tests.jsonl` *(repo root)*: the 48 test cases.
+- `runs/`: raw results per level, summaries, failure analysis and JSONL traces (`runs/traces/`).
+- `report/`: the report (`rapport.pdf`) and its HTML source (`rapport.html`).
+
 **Level 2 (agent)** is a tool-calling loop written by hand in `src/hfrec/agent.py` (no framework): at most 8 steps and
 20 000 tokens, tool errors are sent back to the model, and the two actions (`write_shortlist`, `download_weights`) stop
 the loop until the user confirms. Before asking, the code checks the business rules (the models must exist, be
